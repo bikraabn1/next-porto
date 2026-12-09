@@ -1,12 +1,6 @@
 'use client'
-
 import dynamic from 'next/dynamic'
+import styles from './chat.module.css'
 
-const Chats = dynamic(() => import('./Chats'), {
-    ssr: false,
-    loading: () => <div className="h-[calc(100vh-240px)] min-h-[400px] rounded-2xl bg-background/5 animate-pulse" />,
-})
-
-export default function ChatWrapper() {
-    return <Chats />
-}
+const Chats = dynamic(() => import('./Chats'), { ssr: false, loading: () => <div className={styles.loading} role="status"><span className="loading-indicator" />Getting Jackson ready…</div> })
+export default function ChatWrapper() { return <Chats /> }

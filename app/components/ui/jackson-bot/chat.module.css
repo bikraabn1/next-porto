@@ -1,0 +1,36 @@
+.chat { display: flex; flex-direction: column; height: min(800px, 85svh); min-height: 560px; border: 1px solid var(--line-strong); border-radius: 26px; background: var(--surface); overflow: hidden; }
+.header { display: flex; align-items: center; gap: 12px; padding: 20px 24px; background: var(--ice); border-bottom: 1px solid var(--line); }
+.header img { width: 36px; height: 36px; border-radius: 50%; }
+.header h2 { font-size: 18px; font-weight: 500; }
+.header p { font-size: 12px; color: var(--muted); }
+.messages { display: flex; flex: 1; min-height: 0; overflow-y: auto; flex-direction: column; gap: 28px; padding: 32px; scroll-padding-top: 20px; }
+.empty { width: 100%; max-width: 720px; margin: auto; padding: 24px 0; }
+.empty h3 { font-size: clamp(28px, 4vw, 44px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
+.empty > p { color: var(--muted); margin-top: 20px; font-size: 16px; }
+.suggestions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+.suggestions button { min-height: 64px; padding: 16px; text-align: left; background: var(--ice); border: 1px solid var(--line); border-radius: 16px; color: var(--ink); font-size: 14px; transition: background .2s, transform .2s; }
+.suggestions button:hover { background: var(--hover); transform: translateY(-2px); }
+.message { max-width: 88%; align-self: flex-start; }
+.messageLabel { display: block; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.bubble { font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
+.bubble :is(p, ul, ol, pre, h1, h2, h3) + :is(p, ul, ol, pre, h1, h2, h3) { margin-top: 16px; }
+.bubble :is(h1, h2, h3) { font-size: 20px; font-weight: 500; }
+.bubble ul { list-style: disc; padding-left: 24px; }
+.bubble ol { list-style: decimal; padding-left: 24px; }
+.bubble li + li { margin-top: 8px; }
+.bubble a { text-decoration: underline; text-underline-offset: 4px; }
+.bubble pre { overflow-x: auto; padding: 16px; background: var(--ice); border: 1px solid var(--line); border-radius: 12px; }
+.bubble code { font-family: ui-monospace, monospace; font-size: 13px; padding: 2px 4px; background: var(--ice); border-radius: 4px; }
+.bubble table { display: block; overflow-x: auto; border-collapse: collapse; }
+.bubble th, .bubble td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; }
+.user { align-self: flex-end; padding: 16px 20px; background: var(--ice); border: 1px solid var(--line); border-radius: 20px 20px 4px 20px; }
+.typing { font-size: 14px; color: var(--muted); }
+.composer { padding: 20px 24px; border-top: 1px solid var(--line); background: var(--ice); }
+.composer label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.inputRow { display: flex; gap: 12px; align-items: center; }
+.inputRow input { flex: 1; min-width: 0; min-height: 48px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 12px 18px; background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; }
+.inputRow input::placeholder { color: var(--muted); }
+.inputRow button { min-height: 48px; border: 0; border-radius: 999px; padding: 12px 24px; background: var(--coral); color: #002b2b; font: inherit; font-size: 14px; }
+.error { margin: 20px 24px 0; padding: 16px; background: var(--ice); border: 1px solid var(--line-strong); border-radius: 12px; color: var(--ink); font-size: 14px; }
+.loading { min-height: 560px; border: 1px solid var(--line); border-radius: 26px; background: var(--ice); display: grid; place-content: center; color: var(--muted); gap: 16px; }
+@media (max-width: 767px) { .chat { min-height: 600px; border-radius: 24px; } .header { padding: 16px; } .messages { padding: 24px 16px; } .empty { padding: 16px 0; } .suggestions { grid-template-columns: 1fr; gap: 8px; margin-top: 24px; } .suggestions button { min-height: 48px; font-size: 13px; padding: 12px; } .composer { padding: 16px; } .inputRow { gap: 8px; } .inputRow input { font-size: 16px; padding: 10px 14px; } .inputRow button { padding-inline: 18px; } .message { max-width: 95%; } .bubble { font-size: 15px; } }
