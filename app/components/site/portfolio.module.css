@@ -309,3 +309,5 @@
 .featureMedia:has(figure) { padding: 20px; }
 .featureMedia figure img { min-height: 0; border-radius: 0; transform: none; }
 .featureMedia figure figcaption { display: none; }
+
+.featureMedia figure img { height: auto; aspect-ratio: auto; object-fit: contain; }

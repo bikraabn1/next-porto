@@ -1,12 +1,16 @@
-.figure { margin: 0; }
-.composition { position: relative; aspect-ratio: 1.35; overflow: hidden; border-radius: 20px; background: var(--ice); border: 1px solid var(--line); }
-.device { position: absolute; background: #162d2e; border: 6px solid #162d2e; border-radius: 16px; box-shadow: 0 12px 28px #001d1d30; overflow: hidden; }
+.figure { width: 100%; margin: 0; }
+.composition { position: relative; aspect-ratio: 1.45; padding: 12px; overflow: hidden; border-radius: 20px; background: var(--ice); }
+.device { position: absolute; overflow: hidden; }
 .device img { display: block; width: 100%; height: auto; }
-.desktop { width: 76%; left: 4%; top: 8%; border-width: 4px; border-radius: 12px; }
-.browserBar { min-height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 10px; color: #e6efef; background: #162d2e; font-size: 9px; }
-.browserBar > span:first-child { font-size: 7px; letter-spacing: 1px; }
-.tablet { width: 33%; left: 52%; top: 24%; border-width: 7px; }
-.phone { width: 20%; right: 3%; top: 35%; border-width: 5px; border-radius: 20px; }
-.speaker { position: absolute; left: 32%; right: 32%; top: 3px; height: 6px; background: #162d2e; border-radius: 999px; }
-.figure figcaption { margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
-@media (max-width: 767px) { .device { border-radius: 10px; } .tablet { border-width: 4px; } .phone { border-width: 3px; border-radius: 12px; } .browserBar { min-height: 14px; padding: 2px 4px; font-size: 5px; } .browserBar > span:first-child { font-size: 4px; } .figure figcaption { font-size: 11px; } }
+.desktop { width: 85%; left: 2%; top: 5%; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 28px #001d1d20; }
+.safariBar { min-height: 28px; display: flex; align-items: center; gap: 12px; padding: 6px 10px; background: var(--surface); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+.traffic { display: flex; gap: 4px; }
+.traffic i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); opacity: .5; }
+.address { width: 55%; margin: auto; padding: 3px 8px; text-align: center; border-radius: 5px; background: var(--ice); }
+.toolbar { font-size: 16px; line-height: 1; }
+.phone { width: 22%; right: 2%; top: 28%; border: 5px solid #162d2e; border-radius: 22px; background: #162d2e; box-shadow: 0 12px 28px #001d1d30; }
+.speaker { position: absolute; left: 30%; right: 30%; top: 3px; height: 6px; background: #162d2e; border-radius: 999px; }
+.composition[data-mobile='false'] { aspect-ratio: auto; padding: 0; background: transparent; }
+.composition[data-mobile='false'] .desktop { width: 100%; position: relative; inset: auto; }
+.figure figcaption { color: var(--muted); margin-top: 12px; font-size: 11px; }
+@media (max-width: 767px) { .desktop { border-radius: 8px; } .phone { border-width: 3px; border-radius: 14px; } .safariBar { min-height: 20px; padding: 4px 6px; gap: 6px; font-size: 7px; } .traffic { gap: 3px; } .traffic i { width: 4px; height: 4px; } .toolbar { font-size: 12px; } .figure figcaption { font-size: 10px; } }

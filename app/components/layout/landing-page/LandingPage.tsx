@@ -9,7 +9,7 @@ import type { CapabilityGroup, FeatureSettings, HomePageSettings } from '@/app/p
 import type { Project } from '@/app/types'
 import styles from '@/app/components/site/portfolio.module.css'
 import Billiards from '@/app/components/site/Billiards'
-import ResponsiveProjectPreview, { hasResponsivePreview } from '@/app/components/site/ResponsiveProjectPreview'
+import ResponsiveProjectPreview from '@/app/components/site/ResponsiveProjectPreview'
 import { usePreviewTheme } from '@/app/components/site/ThemeToggle'
 
 const defaultCapabilities = [
@@ -165,7 +165,7 @@ export default function LandingPage({ initialProjects, experiences, pageSettings
             <p className={styles.contribution}>{project.description}</p>
             <div className={styles.featureBottom}><span>{project.techStack.slice(0, 3).join(' · ')}</span><button type="button" aria-haspopup="dialog" onClick={event => openProject(project, event.currentTarget)}>Project notes <Arrow diagonal /></button></div>
           </div>
-          <button className={styles.featureMedia} type="button" aria-label={`Open ${title(project)} project`} aria-haspopup="dialog" onClick={event => openProject(project, event.currentTarget)}>{project.webLink && hasResponsivePreview(project.webLink) ? <ResponsiveProjectPreview url={project.webLink} name={title(project)} /> : <Image src={project.imageLink} alt={`${title(project)} interface`} width={1000} height={700} sizes="(max-width: 767px) 90vw, 60vw" />}<span className={styles.mediaArrow}><Arrow diagonal /></span></button>
+          <button className={styles.featureMedia} type="button" aria-label={`Open ${title(project)} project`} aria-haspopup="dialog" onClick={event => openProject(project, event.currentTarget)}>{project.webLink ? <ResponsiveProjectPreview url={project.webLink} name={title(project)} image={project.imageLink} /> : <Image src={project.imageLink} alt={`${title(project)} interface`} width={1000} height={700} sizes="(max-width: 767px) 90vw, 60vw" />}<span className={styles.mediaArrow}><Arrow diagonal /></span></button>
         </article>)}
       </div>
       <Billiards />
@@ -195,7 +195,7 @@ export default function LandingPage({ initialProjects, experiences, pageSettings
     </footer>
 
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="project-dialog-title" onCancel={() => setSelected(null)} onClick={event => { if (event.target === event.currentTarget) setSelected(null) }}>
-      {selected && <div className={styles.dialogInner}><header className={styles.dialogHeader}><span>Project notes</span><button type="button" autoFocus aria-label="Close project" onClick={() => setSelected(null)}>Close <span aria-hidden="true">×</span></button></header><h2 id="project-dialog-title">{title(selected)}</h2>{selected.webLink && hasResponsivePreview(selected.webLink) ? <ResponsiveProjectPreview url={selected.webLink} name={title(selected)} /> : <Image className={styles.dialogImage} src={selected.imageLink} alt={`${title(selected)} interface`} width={1000} height={650} sizes="(max-width: 767px) 90vw, 700px" />}<p className={styles.dialogLabel}>{selected.isInternal ? 'Team project / My contribution' : 'Personal project'}</p><p className={styles.dialogDescription}>{selected.title.includes('Portfolio') ? 'My personal portfolio, built with Next.js, React, TypeScript, and Tailwind CSS.' : selected.description}</p><ul className={styles.tags} aria-label="Technologies">{selected.techStack.map(tech => <li key={tech}>{tech}</li>)}</ul><ProjectLinks project={selected} /></div>}
+      {selected && <div className={styles.dialogInner}><header className={styles.dialogHeader}><span>Project notes</span><button type="button" autoFocus aria-label="Close project" onClick={() => setSelected(null)}>Close <span aria-hidden="true">×</span></button></header><h2 id="project-dialog-title">{title(selected)}</h2>{selected.webLink ? <ResponsiveProjectPreview url={selected.webLink} name={title(selected)} image={selected.imageLink} /> : <Image className={styles.dialogImage} src={selected.imageLink} alt={`${title(selected)} interface`} width={1000} height={650} sizes="(max-width: 767px) 90vw, 700px" />}<p className={styles.dialogLabel}>{selected.isInternal ? 'Team project / My contribution' : 'Personal project'}</p><p className={styles.dialogDescription}>{selected.title.includes('Portfolio') ? 'My personal portfolio, built with Next.js, React, TypeScript, and Tailwind CSS.' : selected.description}</p><ul className={styles.tags} aria-label="Technologies">{selected.techStack.map(tech => <li key={tech}>{tech}</li>)}</ul><ProjectLinks project={selected} /></div>}
     </dialog>
   </main>
 }

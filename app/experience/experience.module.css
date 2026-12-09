@@ -1,0 +1,21 @@
+.timeline { display: flex; flex-direction: column; }
+.entry { display: grid; grid-template-columns: .65fr 1.4fr; gap: 64px; padding: 44px 0; border-bottom: 1px solid var(--line); }
+.entry:first-child { padding-top: 0; }
+.when { font-size: 14px; color: var(--muted); display: flex; flex-direction: column; align-items: start; gap: 20px; }
+.when > span:not(.current) { font-size: 12px; }
+.current { padding: 5px 12px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 12px; color: var(--ink); }
+.company { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+.details h2 { font-size: clamp(28px, 3.4vw, 48px); line-height: 1.12; letter-spacing: -.03em; font-weight: 500; }
+.highlights { margin: 28px 0; padding-left: 20px; list-style: disc; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.highlights li + li { margin-top: 16px; }
+.certifications { display: grid; grid-template-columns: .65fr 1.4fr; gap: 64px; margin-top: 80px; padding: 36px; background: var(--ice); border-radius: 26px; }
+.certifications h2 { font-size: clamp(36px, 4vw, 52px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
+.certifications h2 span { color: var(--muted-heading); }
+.certifications ul { list-style: none; padding: 0; }
+.certifications li { display: flex; flex-direction: column; align-items: start; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.certifications li:first-child { padding-top: 0; }
+.certifications li:last-child { border-bottom: 0; }
+.certifications a { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; text-decoration: underline; text-underline-offset: 5px; }
+.empty { color: var(--muted); font-size: 20px; padding-block: 48px; }
+@media (max-width: 1024px) { .entry, .certifications { gap: 32px; } }
+@media (max-width: 767px) { .entry { grid-template-columns: 1fr; gap: 24px; padding-block: 32px; } .when { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: 13px; } .details h2 { font-size: 32px; } .highlights { font-size: 15px; } .certifications { grid-template-columns: 1fr; gap: 32px; padding: 24px; margin-top: 48px; } }
