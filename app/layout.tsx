@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { interTight } from "./fonts";
 import "./globals.css";
 import SiteShell from "./components/site/SiteShell";
 import PreviewPageTransitions from "./components/layout/PreviewPageTransitions";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getFeatureSettings } from "./public/datas/pages";
-
-const interTight = localFont({
-  src: '../public/fonts/InterTight/InterTight.ttf',
-  variable: '--font-preview',
-  weight: '100 900',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://bikraabna.tech'),
