@@ -1,0 +1,19 @@
+.profile, .approach, .skills, .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; padding: 64px 0; border-bottom: 1px solid var(--line); }
+.profile { padding-top: 16px; }
+.profile h2, .approach h2, .skills h2, .contact h2 { font-size: clamp(32px, 4vw, 56px); font-weight: 500; line-height: 1.08; letter-spacing: -.035em; }
+.copy { max-width: 620px; }
+.copy p { font-size: 19px; line-height: 1.75; color: var(--muted); margin-bottom: 24px; }
+.copy p:first-child { color: var(--ink); }
+.steps { display: grid; gap: 32px; }
+.steps article { display: grid; grid-template-columns: 40px 1fr; column-gap: 16px; }
+.steps span { color: var(--muted); font-size: 13px; padding-top: 6px; }
+.steps h3, .groups h3 { font-size: 21px; font-weight: 500; }
+.steps p { grid-column: 2; color: var(--muted); line-height: 1.7; margin-top: 8px; }
+.groups { display: grid; gap: 32px; }
+.contact { margin-top: 48px; padding: 48px; border: 1px solid var(--line); border-radius: 26px; background: var(--ice); gap: 64px; }
+.contact > div > p:not(:first-child) { color: var(--muted); max-width: 320px; margin: 24px 0 12px; }
+.email { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; overflow-wrap: anywhere; }
+.socials { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; }
+.socials a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+@media (max-width: 900px) { .profile, .approach, .skills, .contact { gap: 32px; } .contact { padding: 32px; } }
+@media (max-width: 640px) { .profile, .approach, .skills, .contact { grid-template-columns: 1fr; gap: 28px; padding: 36px 0; } .copy p { font-size: 17px; } .contact { padding: 24px; margin-top: 32px; border-radius: 20px; } .steps h3, .groups h3 { font-size: 19px; } }

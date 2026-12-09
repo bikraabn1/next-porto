@@ -16,7 +16,7 @@ export default function Navigation({ features }: { features?: FeatureSettings })
   const trigger = useRef<HTMLButtonElement>(null)
   const menus = [
     ...(features?.enableProjectsPage !== false ? [{ label: 'Work', href: '/projects' }] : []),
-    { label: 'About', href: '/#about' },
+    { label: 'About', href: '/about' },
     ...(features?.enableExperiencePage !== false ? [{ label: 'Experience', href: '/experience' }] : []),
     ...(features?.enableJacksonBot !== false ? [{ label: 'Assistant', href: '/jackson-bot' }] : []),
   ]
@@ -41,7 +41,7 @@ export default function Navigation({ features }: { features?: FeatureSettings })
   }
   return <header className={styles.header}>
     <Link className={styles.wordmark} href="/" aria-label="Bikra Abna home" onClick={() => setOpen(false)}><Image className={styles.brandIcon} src="/favicon-circle-red.png" alt="" width={36} height={36} priority /><span className={styles.wordmarkText}>bikra abna<span className={styles.wordmarkDot}>.</span></span></Link>
-    <nav id="site-navigation" className={`${styles.navigation} ${open ? styles.navigationOpen : ''}`} aria-label="Portfolio">{menus.map(menu => <Link key={menu.label} href={menu.href} onClick={navigate} aria-current={pathname === menu.href ? 'page' : undefined}>{menu.label}</Link>)}<Link className={styles.navContact} href="/#contact" onClick={navigate}>Let’s talk <span aria-hidden="true">↗</span></Link></nav>
+    <nav id="site-navigation" className={`${styles.navigation} ${open ? styles.navigationOpen : ''}`} aria-label="Portfolio">{menus.map(menu => <Link key={menu.label} href={menu.href} onClick={navigate} aria-current={pathname === menu.href ? 'page' : undefined}>{menu.label}</Link>)}<Link className={styles.navContact} href="/about#contact" onClick={navigate}>Let’s talk <span aria-hidden="true">↗</span></Link></nav>
     <div className={styles.headerControls}><ThemeToggle theme={theme} /><button ref={trigger} className={styles.menuButton} type="button" aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(value => !value)}>{open ? 'Close menu' : 'Menu'}</button></div>
   </header>
 }

@@ -3,6 +3,12 @@ import { MetadataRoute } from 'next'
 export default function sitemap(): MetadataRoute.Sitemap {
     return [
         {
+            url: 'https://bikraabna.tech/about',
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
             url: 'https://bikraabna.tech',
             lastModified: new Date(),
             changeFrequency: 'weekly',

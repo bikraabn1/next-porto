@@ -140,7 +140,7 @@ export default function LandingPage({ initialProjects, experiences, pageSettings
         <div className={styles.heroCopy}>
           <p>I’m Bikra Abna, a fullstack developer turning ideas into web applications people can actually use.</p>
           <a className={styles.primary} href="#work" onClick={navigate}>Explore my work <Arrow diagonal /></a>
-          <a className={styles.heroAbout} href="#about" onClick={navigate}>A little about me</a>
+          <Link className={styles.heroAbout} href="/about">A little about me</Link>
         </div>
         {featured.length > 0 && <div className={styles.deck} aria-label="Featured project previews">
           {featured[1] && <div className={styles.backCard} aria-hidden="true"><Image src={featured[1].imageLink} alt="" width={700} height={430} sizes="(max-width: 767px) 75vw, 500px" /></div>}
@@ -178,7 +178,7 @@ export default function LandingPage({ initialProjects, experiences, pageSettings
 
     <section data-home-section="matrix" hidden={!sectionOrder.includes('matrix')} style={{ order: sectionOrder.indexOf('matrix') }} id="about" tabIndex={-1} className={styles.about} aria-labelledby="about-title">
       <div className={styles.aboutIntro} data-reveal><p className={styles.sectionLabel}>02 / Behind the work</p><h2 id="about-title">A developer.<br />A curious mind.<br /><span>Always building.</span></h2></div>
-      <div className={styles.aboutCopy} data-reveal><p>I like figuring out how things work. Then making them work a little better.</p><p>{pageSettings?.bio || "I’m Bikra Abna Filqiyast Dzaki. I work across frontend and backend development, with experience in real-time applications, AI feature integration, and automated testing."}</p><p>From a responsive layout to a streaming conversation, I care about the details that make an application feel right.</p><a href={resumeUrl} download="Bikra_Abna_CV.pdf" className={styles.outlineButton}>Download resume <span aria-hidden="true">↓</span></a></div>
+      <div className={styles.aboutCopy} data-reveal><p>I like figuring out how things work. Then making them work a little better.</p><p>{pageSettings?.bio || "I’m Bikra Abna Filqiyast Dzaki. I work across frontend and backend development, with experience in real-time applications, AI feature integration, and automated testing."}</p><Link href="/about" className={styles.outlineButton}>More about me <Arrow diagonal /></Link><a href={resumeUrl} download="Bikra_Abna_CV.pdf" className={styles.outlineButton}>Download resume <span aria-hidden="true">↓</span></a></div>
       <div id="capabilities" tabIndex={-1} className={styles.capabilities} aria-label="Capabilities">{capabilities.map((group, index) => <details key={group.title} className={styles.capability} open={index === 0} data-reveal style={{ '--delay': `${index * 70}ms` } as CSSProperties}><summary><span className={styles.capabilityNumber}>0{index + 1}</span><span>{group.title}</span><span className={styles.capabilityPlus} aria-hidden="true">+</span></summary><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></details>)}</div>
     </section>
 
@@ -190,7 +190,7 @@ export default function LandingPage({ initialProjects, experiences, pageSettings
     <footer id="contact" tabIndex={-1} className={styles.contact}>
       <div className={styles.contactTop}><p className={styles.sectionLabel}>04 / Your turn</p><p>Have a project, a role,<br />or just a good question?</p></div>
       <h2 data-reveal>Let’s make<br /><span>something work.</span></h2>
-      <div className={styles.contactActions}><a href="https://linkedin.com/in/bikraabna" target="_blank" rel="noopener noreferrer" className={styles.primary}>Talk on LinkedIn <Arrow diagonal /></a><a href="https://github.com/bikraabna" target="_blank" rel="noopener noreferrer" className={styles.githubLink}>Find me on GitHub <Arrow diagonal /></a></div>
+      <div className={styles.contactActions}><Link href="/about#contact" className={styles.primary}>Send me a message <Arrow diagonal /></Link><a href="https://github.com/bikraabna" target="_blank" rel="noopener noreferrer" className={styles.githubLink}>Find me on GitHub <Arrow diagonal /></a></div>
       <div className={styles.footerBottom}><span>Bikra Abna Filqiyast Dzaki</span><a href="https://github.com/bikraabna" target="_blank" rel="noopener noreferrer">GitHub <Arrow diagonal /></a><a href="#hero-title" onClick={navigate}>Back to top ↑</a></div>
     </footer>
 
