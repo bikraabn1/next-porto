@@ -1,351 +1,92 @@
-# Portfolio Design System — BIKRA ABNA
-> Swiss Editorial Studio × Narrative Craft × Chromatic Red Accent
+# Bikra Abna portfolio design system
 
----
+This is the visual direction approved in the December 2026 portfolio redesign. It replaces the previous Swiss editorial / technical archive treatment. The CMS is a separate project and is outside this redesign.
 
-## 1. Vision & Direction
+## Direction
 
-### Inspirasi Utama
-- **`graysunderland.com`**: Ketenangan editorial, tipografi percaya diri, layout open-canvas (tanpa kartu kotak seragam), showcase project berdampingan dengan narasi kuat.
-- **`neutomni.com`**: Storytelling flow, craft details (ticket tear marks, micro-stamps, file format labels `PROFILE.MD`, aksen merah presisi), pacing dinamis antar section.
-- **`gianlucaboccia.me`**: Fluid spacing, micro-interaction subtle, tipografi bernafas lega, transisi halus masuk halaman.
+The portfolio presents real development work with large sans-serif typography, a restrained teal palette, rounded image frames, and motion that follows scrolling. Project imagery carries the detail; navigation and reading surfaces stay quiet.
 
-### Core Philosophy
-> *"Show, Don't Box."*
+Reference roles:
 
-Menghapus mentalitas "kartu ber-border hitam tebal / admin dashboard" dan beralih ke **High-End Editorial Studio Experience**. Konten bernafas di kanvas terbuka, dipisahkan oleh whitespace terukur dan garis hairline tipis — bukan penjara kotak.
+- DADA Montréal: spatial reveals and changes in scale while scrolling. Its typography and multicolor palette are not part of this design.
+- Premotio: Inter Tight typography, medium-weight headings, rounded cards, and pill controls.
+- Polpharma Biologics: the teal, coral, and ice palette.
 
----
-
-## 2. Palet Warna — The Studio Triad
-
-| Token             | Hex         | Penggunaan                                                        |
-|--------------------|-------------|-------------------------------------------------------------------|
-| Canvas (BG)        | `#ffffff`   | Background utama, pure crisp white                                |
-| Canvas Alt         | `#f8f8f9`   | Section kontras subtle, sidebar, alternating rows                 |
-| Ink (Text/Lines)   | `#09090b`   | Teks utama, heading, garis divider hairline (`border-black/10`)   |
-| Ink Muted          | `#71717a`   | Teks sekunder, metadata, deskripsi, timestamp                     |
-| Signal Red         | `#ff0000`   | Aksen tunggal: live dot, panah `→`, hover judul, index number     |
-
-### Aturan Penggunaan Merah
-- **BUKAN** untuk background blok besar atau border kotak.
-- **HANYA** untuk titik fokus tajam: `●` live status, nomor serial `01 //`, panah navigasi `→`, hover state judul project, dan stempel/badge kecil.
-- Prinsip: Merah muncul < 5% dari viewport, tapi langsung menarik mata.
-
----
-
-## 3. Tipografi Stack
-
-### Font Pairing: Formula 1 — "The Swiss Laboratory"
-
-| Role                     | Font            | Weight / Style                         | Penggunaan                                            |
-|--------------------------|-----------------|----------------------------------------|-------------------------------------------------------|
-| Display / Headline       | `Uncut Sans`    | Bold–Black (700–900), `tracking-tighter`, `uppercase` | Nama besar, judul section, judul project              |
-| Body / Narrative         | `Uncut Sans`    | Regular (400), `leading-relaxed`       | Paragraf deskripsi, about me, cerita project           |
-| Metadata / Technical     | `Martian Mono`  | Regular (400), `uppercase`, `text-[10px]–text-xs`    | Index number, timestamp, file tags, spec labels, nav   |
-
-### Font Pairing: Formula 2 — "The Monotype Discipline" (Alternatif)
-
-| Role                     | Font            | Weight / Style                         |
-|--------------------------|-----------------|----------------------------------------|
-| Display / Headline       | `Uncut Sans`    | Black (900), `tracking-tighter`        |
-| Body / Narrative         | `Uncut Sans`    | Regular (400), normal tracking          |
-| Metadata / Technical     | `Uncut Sans`    | Medium (500), `uppercase`, small size   |
-
-> Formula 2 = satu font family dieksploitasi seluruh rentang bobotnya. Sah di Swiss design.
-
-### Aturan Tipografi
-- Heading SELALU uppercase + tracking tight. Skala kontras ekstrem (judul raksasa vs metadata kecil).
-- Body text rata kiri (flush left, ragged right). Tidak justify.
-- Metadata selalu monospace, uppercase, letter-spacing lebar.
-
----
-
-## 4. Layout Principles
-
-### Anti-Pattern (JANGAN dilakukan)
-- ❌ Grid 3 kartu kembar seragam (`grid-cols-3` dengan border tebal identik).
-- ❌ Border tebal mengelilingi setiap elemen (`border-2 border-black` di mana-mana).
-- ❌ Glassmorphism, ambient glow, radial blur.
-- ❌ Rounded corners besar (`rounded-2xl`, `rounded-3xl`).
-- ❌ Background warna-warni acak per section (kuning, biru, pink, hijau).
-- ❌ Snap scroll fullscreen (`snap-y snap-mandatory`).
-
-### Pattern yang Digunakan
-- ✅ **Open Canvas**: Konten bernafas di whitespace luas. Pembatas = garis hairline tipis (`border-b border-black/10`) atau murni spacing.
-- ✅ **Asymmetric Multi-Column**: Kolom tidak sama lebar. Misal: kolom narasi 60%, kolom visual 40%. Atau sebaliknya.
-- ✅ **Dynamic Pacing**: Section padat (dense info) bergantian dengan section lega (breathing room). Ritme visual tidak monoton.
-- ✅ **Freeform Flow**: Konten mengalir secara natural document scroll, bukan slide presentasi.
-- ✅ **Scale Tension**: Teks raksasa di samping teks mikro. Visual besar di samping metadata kecil.
-
----
-
-## 5. Struktur Halaman & Komponen
-
-### A. Header / Minimalist Studio Bar
-
-```
-┌──────────────────────────────────────────────────────────┐
-│ ● BIKRA ABNA          JAKARTA // UTC+7    01 02 03 04    │
-│   [uncut sans]         [martian mono]     [nav links]    │
-└──────────────────────────────────────────────────────────┘
-```
-
-- Sticky top, background putih bersih, **tanpa border tebal**.
-- Kiri: Nama `BIKRA ABNA` font Uncut Sans bold + red dot `●` sebagai identity mark.
-- Tengah: Status metadata (`JAKARTA // UTC+7`, `AVAILABLE`).
-- Kanan: Link navigasi clean. Hover = underline merah atau teks berubah merah.
-- Separator: Garis hairline 1px `border-b border-black/5` saja.
-
----
-
-### B. Hero Section — "The Narrative Statement"
-
-```
-┌──────────────────────────────────────────────────────────┐
-│                                                          │
-│  [01 // INTRODUCTION]              ● AVAILABLE FOR 2026  │
-│                                                          │
-│  Frontend Engineer                                       │
-│  crafting high-grade web                                 │
-│  applications, reactive                                  │
-│  architectures, and                                      │
-│  real-time interfaces.                                   │
-│                                                          │
-│  Currently building core features at PT Adma Digital     │
-│  Solusi — unit tests for SociaLens, responsive systems   │
-│  for LPMUKP, streaming audio workflows for Sentriva.     │
-│                                                          │
-│                                    [DOWNLOAD CV →]       │
-│                                    [VIEW TIMELINE →]     │
-│                                                          │
-│  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─  │
-└──────────────────────────────────────────────────────────┘
-```
-
-- **Bukan** judul raksasa "BIKRA ABNA" yang menutupi layar seperti spanduk jalanan.
-- Headline adalah **pernyataan naratif** yang kuat dan percaya diri (*Statement of Craft*).
-- Sub-label kecil monospace: `[01 // INTRODUCTION]`.
-- Paragraf ringkas fokus kerja saat ini.
-- CTA buttons: Minimalis, teks + panah merah `→`. Bukan tombol kotak tebal.
-- Ditutup separator garis putus-putus tipis (ticket tear line).
-
----
-
-### C. Selected Works — "Dynamic Editorial Pacing"
-
-**Menghapus format grid 3 kartu kotak kembar.**
-
-#### Layout Ritme Berganti:
-
-**Feature Project (Large Showcase):**
-```
-┌──────────────────────────────────────────────────────────┐
-│                                                          │
-│  [02 // SELECTED WORK]                                   │
-│                                                          │
-│  ┌─────────────────────┐  ┌────────────────────────────┐ │
-│  │                     │  │                            │ │
-│  │  01.                │  │    [ MOCKUP VISUAL ]       │ │
-│  │  SENTRIVA           │  │    [ GRAYSCALE →           │ │
-│  │                     │  │      HOVER: COLOR ]        │ │
-│  │  Year: 2026         │  │                            │ │
-│  │  Role: Frontend     │  │                            │ │
-│  │  Architecture       │  │                            │ │
-│  │                     │  │                            │ │
-│  │  Audio streaming,   │  │                            │ │
-│  │  AI summary, voice  │  │                            │ │
-│  │  recording...       │  │                            │ │
-│  │                     │  │                            │ │
-│  │  [NEXT.JS] [REACT]  │  │                            │ │
-│  │  [TYPESCRIPT]       │  │                            │ │
-│  │                     │  │                            │ │
-│  │  SOURCE → LIVE →    │  │                            │ │
-│  │                     │  │                            │ │
-│  └─────────────────────┘  └────────────────────────────┘ │
-│                                                          │
-│  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─  │
-└──────────────────────────────────────────────────────────┘
-```
-
-- Split 2 kolom asimetris: narasi di kiri (40%), visual di kanan (60%).
-- Bergantian: project berikutnya visual di kiri, narasi di kanan.
-- Gambar: `grayscale contrast-125` default, `hover:grayscale-0` dengan transisi halus. Tanpa border frame tebal.
-- Tech stack: Pills monokrom kecil (`border border-black/15 bg-transparent`).
-- Link: Teks + panah merah `→` (bukan tombol kotak).
-
-**Secondary Projects (Index Log):**
-```
-┌──────────────────────────────────────────────────────────┐
-│                                                          │
-│  03. SOCIALENS             [INTERNAL]     NEXT.JS, REACT │
-│  ─────────────────────────────────────────────────────── │
-│  04. LPMUKP                [PUBLIC →]     NEXT.JS, TS    │
-│  ─────────────────────────────────────────────────────── │
-│  05. HEALTH ANALYTICS      [PUBLIC →]     PYTHON, FASTAPI│
-│  ─────────────────────────────────────────────────────── │
-│                                                          │
-│  [VIEW FULL ARCHIVE →]                                   │
-│                                                          │
-└──────────────────────────────────────────────────────────┘
-```
-
-- Format list horizontal bergaris hairline, ala katalog pameran seni.
-- Nomor serial merah, judul bold, kategori muted, tech stack di kanan.
-
----
-
-### D. Craft Details & Texture (Nuansa Neutomni)
-
-Elemen-elemen kecil yang memberi "jiwa" pada web:
-
-1. **Ticket Tear Line Separator:**
-   ```
-   ─ ─ ─ ─ ─ ─ ─ ✂ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─
-   ```
-   Garis putus-putus tipis dengan simbol gunting di antara section.
-
-2. **File Metadata Tags:**
-   ```
-   PROFILE.MD    TIMELINE.LOG    SPEC_SHEET.TXT
-   ```
-   Label kecil monospace di pojok section seolah-olah web ini adalah filesystem/terminal.
-
-3. **Red Micro-Accents:**
-   - `●` Live dot di header.
-   - `→` Panah navigasi merah di setiap link.
-   - Nomor index merah: `01 //`, `02 //`, `03 //`.
-   - Hover state: judul project berubah merah.
-
-4. **Status Stamps:**
-   ```
-   [ STATUS: SHIPPED ]    [ ROLE: ARCHITECTURE ]    [ VER: 2.4 ]
-   ```
-   Badge-badge kecil yang berasa stempel arsip, bukan badge UI korporat.
-
----
-
-### E. Technical Capabilities — "The Spec Sheet"
-
-**Bukan jejeran kotak icon.**
-
-```
-┌──────────────────────────────────────────────────────────┐
-│                                                          │
-│  [03 // CAPABILITIES]                     SPEC_SHEET.TXT │
-│                                                          │
-│  CORE FRONTEND          STATE & REALTIME    SYSTEMS      │
-│  ─────────────          ────────────────    ───────      │
-│  Next.js                Zustand             FastAPI      │
-│  React                  WebSockets          PostgreSQL   │
-│  TypeScript             REST APIs           Docker       │
-│  Tailwind CSS           Socket.io           Git          │
-│                                                          │
-└──────────────────────────────────────────────────────────┘
-```
-
-- Ditampilkan sebagai tabel indeks terstruktur ala daftar isi buku seni atau spec sheet industri.
-- Dibagi 3 kolom berdasarkan disiplin.
-- Tanpa icon, tanpa kotak berwarna. Murni tipografi presisi.
-
----
-
-### F. Career Timeline & Credentials
-
-```
-┌──────────────────────────────────────────────────────────┐
-│                                                          │
-│  [04 // TIMELINE]                       EXPERIENCE.LOG   │
-│                                                          │
-│  01 //  2024—NOW    PT ADMA DIGITAL SOLUSI               │
-│                     Frontend Engineer Intern              │
-│                     Production UI systems, streaming      │
-│                     interfaces, unit test suites.         │
-│  ────────────────────────────────────────────────────── │
-│  02 //  2024        BANGKIT ACADEMY                       │
-│                     Machine Learning Cohort               │
-│                     FastAPI endpoints, Google Colab.      │
-│  ────────────────────────────────────────────────────── │
-│                                                          │
-│  CERTIFICATIONS:                                          │
-│  01. TensorFlow Developer Certificate         [OPEN →]   │
-│  02. Google IT Automation with Python          [OPEN →]   │
-│  ...                                                     │
-│                                                          │
-└──────────────────────────────────────────────────────────┘
-```
-
-- Kronologis bersih, garis hairline tipis antar entry.
-- Nomor index merah di kiri (`01 //`, `02 //`).
-- Sertifikasi sebagai sub-list dengan link `→`.
-
----
-
-### G. Footer — Studio Sign-Off
-
-```
-┌──────────────────────────────────────────────────────────┐
-│                                                          │
-│  ● BIKRA ABNA FILQIYAST DZAKI                            │
-│    DESIGNED ON SWISS EDITORIAL PRINCIPLES, 2026.          │
-│                                                          │
-│  GITHUB →    LINKEDIN →    CV [PDF] →                    │
-│                                                          │
-└──────────────────────────────────────────────────────────┘
-```
-
-- Minimalis. Hitam atau putih bersih. Teks monospace tipis.
-- Link dengan panah merah `→`.
-
----
-
-## 6. Interaction & Motion Guidelines
-
-### Prinsip Utama
-- **Tanpa GSAP / Library animasi berat** pada iterasi pertama. Fokus ke layout dan tipografi dulu.
-- Animasi hanya menggunakan **CSS transitions/transforms native** (`transition-colors`, `transition-all`, `duration-300`).
-
-### Micro-Interactions yang Diizinkan
-- Hover judul project → warna berubah ke `#ff0000`.
-- Hover gambar project → `grayscale-0`, opacity naik.
-- Hover link → underline muncul atau panah bergeser `translate-x-1`.
-- Live dot → `animate-pulse` CSS native.
-- Scroll → natural browser scroll, tanpa hijack.
-
-### Animasi Narrative Flow (Fase Lanjut)
-- Setelah layout & tipografi final terkunci, baru tambahkan:
-  - Fade-in on scroll (CSS `@keyframes` atau Intersection Observer ringan).
-  - Staggered text reveal untuk headline.
-  - Parallax subtle pada mockup gambar.
-
----
-
-## 7. File & Asset Management
-
-| Asset                  | Format    | Lokasi                                   |
-|------------------------|-----------|------------------------------------------|
-| Uncut Sans Variable    | `.woff2`  | `public/fonts/UncutSans/`               |
-| Martian Mono           | Google    | `next/font/google` (Martian_Mono)        |
-| Project Screenshots    | `.webp`   | `public/image/projects/`                 |
-| CV Document            | `.pdf`    | `public/bikraabna.pdf`                   |
-
-### Screenshot Treatment
-- Semua screenshot project di-export sebagai WebP berkualitas tinggi.
-- Idealnya dimasukkan ke mockup bersih via [shots.so](https://shots.so) sebelum ditaruh di web.
-- Default render: `grayscale contrast-125 opacity-80`.
-- Hover: `grayscale-0 opacity-100 transition-all duration-300`.
-
----
-
-## 8. Execution Checklist
-
-- [ ] Setup font stack: Uncut Sans (local) + Martian Mono (Google) di `layout.tsx` & `globals.css`.
-- [ ] Rombak `Navigation.tsx`: Minimalist studio bar, tanpa border tebal.
-- [ ] Rombak `LandingPage.tsx`: Narrative hero + asymmetric project showcase + spec sheet + timeline.
-- [ ] Rombak `projects/page.tsx`: Editorial archive layout (bukan grid kartu kembar).
-- [ ] Rombak `experience/page.tsx`: Kronologis editorial dengan index merah.
-- [ ] Tambahkan craft details: Tear lines, file tags, red micro-accents.
-- [ ] Pastikan semua gambar project di-grayscale dengan hover reveal.
-- [ ] Test responsive (mobile, tablet, desktop).
-- [ ] Bersihkan file font Clash Display lama yang tidak terpakai.
-- [ ] (Fase 2) Tambahkan narrative flow animation via CSS/Intersection Observer.
+## Shared foundation
+
+Inter Tight is bundled locally in `public/fonts/InterTight`, with its OFL license. Headings use weight 500; body text uses weight 400. Display tracking is tighter than body text. Navigation, content, dialogs, chat, and recovery screens use the same family.
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Primary brand | `#005453` | `#005453` |
+| Page surface | `#F7FAFA` | `#082E30` |
+| Alternate surface | `#E6EFEF` | `#103A3C` |
+| Main text | `#163B3B` | `#E1EFED` |
+| Secondary text | `#526C6C` | `#ABC7C4` |
+| Accent | `#F55D5D` | `#F55D5D` |
+| Text on accent | `#002B2B` | `#002B2B` |
+
+Cards and dialogs use approximately 24–26px radii. Image frames use smaller inner radii. Main controls have a pill radius and at least 44px touch targets. Borders use low-opacity colors derived from the current text palette.
+
+`SiteShell` owns the active theme and shared navigation. The theme follows the system preference until the visitor chooses one, then persists under `porto-theme`. The previous preview preference is read for compatibility. Native View Transitions provide a theme crossfade when available; CSS color transitions cover other browsers. Reduced motion disables decorative animation.
+
+## Routes and content
+
+- `/` renders the approved landing design using CMS projects, featured flags, biography, resume URL, capabilities, experiences, and section order.
+- `/projects` displays the complete CMS project collection with public/source links only where available.
+- `/experience` displays full career entries and certifications from the existing CMS endpoints.
+- `/jackson-bot` uses the same design system for suggestions, conversation, composer, loading, and errors. The existing AI transport and CMS feature guard remain in place.
+- `/test` remains a noindex alias for reviewing the landing design.
+- Loading, 404, route errors, and root recovery states use plain language and the shared palette.
+
+The CMS feature flags still control Projects, Experience, and Assistant visibility. Disabled routes retain their 404 behavior. UI rollout does not enable features or modify the CMS.
+
+The original seeded hero headline is replaced visually by the approved two-line headline. A custom CMS headline still renders. The CMS biography and configured CV URL remain active. The old marquee copy is retired with the archive-style decoration.
+
+## Motion and navigation
+
+The landing uses masked heading entrances, a scroll-linked project deck, sticky featured cards, and viewport reveals. Internal page navigation uses a brief teal cover transition. Same-page anchors scroll to their section, and mobile navigation supports Escape.
+
+Important content remains server-rendered. Reveals are enabled after hydration, and reduced-motion visitors receive static content. Dialogs use the native dialog element for focus trapping, Escape, and focus return.
+
+## Nine-ball section
+
+The interaction follows the two main projects. It is a horizontal, open composition with no table, rails, pockets, or felt background. The cue sits on the left and the diamond rack on the right. All nine balls use the primary teal, with ball 1 at the left apex and ball 9 in the center.
+
+Scroll brings the balls together. Once ready, visitors swipe the cue ball to the right, tap it, or use the Break button. A keyboard user can take the same shot with Enter. The balls scatter and reveal nine technology icons linking to their documentation. The cue ball and cue stick disappear after the break animation. Rack again restores the composition.
+
+The break is a choreographed interaction rather than a physics simulation. On mobile, the visible balls are smaller while interactive targets remain at least 44px. Reduced motion skips the animated shot and scatter.
+
+## Project images
+
+The presentation uses a Safari-style desktop frame, with a phone overlapping the right side when a real mobile capture is available. It is assembled in HTML/CSS, not flattened into one image.
+
+Existing responsive captures cover the portfolio and LPMUKP. Desktop and mobile screenshots were taken at their own viewport sizes. Other projects use their supplied screenshot in a browser frame; no mobile layout is fabricated. Original screenshots remain separate assets so they can be replaced independently.
+
+The portfolio captures currently show the previous published design. Updating that project’s screenshots or refining device composition can be done independently of the UI rollout.
+
+## Review and rollback checkpoints
+
+Changes are split into local commits. Nothing is pushed or deployed by this rollout.
+
+| Commit | Stage |
+| --- | --- |
+| `67bf711` | Approved preview checkpoint, before promoting the design |
+| `01b7a41` | Shared theme, font, navigation, and CMS-backed homepage |
+| `06d0867` | Project archive, experience, and Safari + phone mockups |
+| `1ce9568` | Assistant UI, loading, 404, and error recovery |
+| `927b681` | Horizontal monochrome billiards and cue cleanup |
+| `34ead36` | Removal of unused legacy editorial motion components |
+| `f954a5d` | Shared recovery font and navigation polish |
+
+The checkpoint records the earlier preview as well as the original homepage. Existing unrelated API changes and local dependency/asset files were preserved outside these UI commits.
+
+## Validation
+
+- Repository-wide ESLint and TypeScript checks pass.
+- Production build succeeds against the existing CMS integration.
+- Browser checks cover Home, Projects, Experience, and 404 in both themes at 1440, 768, 390, and 375px.
+- Interaction checks cover scroll assembly, the horizontal rightward shot, keyboard activation, reset, cue cleanup, native dialogs, and reduced motion.
+- Safari/phone image presentations and internal page transitions are checked in the browser.
+- Assistant rendering, streamed text, conversation persistence, and friendly errors are checked with mocked responses through a temporary UI harness. The harness is removed before the final build. No live model request is needed for these UI checks.
+- The actual Assistant route continues to return 404 while its CMS feature flag is disabled.
