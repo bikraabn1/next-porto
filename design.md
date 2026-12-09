@@ -36,7 +36,8 @@ Cards and dialogs use approximately 24–26px radii. Image frames use smaller in
 - `/projects` displays the complete CMS project collection with public/source links only where available.
 - `/experience` displays full career entries and certifications from the existing CMS endpoints.
 - `/jackson-bot` uses the same design system for suggestions, conversation, composer, loading, and errors. The existing AI transport and CMS feature guard remain in place.
-- `/test` remains a noindex alias for reviewing the landing design.
+- The review-only `/test` route is retired; the approved design lives at `/`.
+- The homepage shell matches the hero background through the navbar area in both themes. A static grain tile and faint elliptical contours add texture behind the hero without affecting interaction.
 - Loading, 404, route errors, and root recovery states use plain language and the shared palette.
 
 The CMS feature flags still control Projects, Experience, and Assistant visibility. Disabled routes retain their 404 behavior. UI rollout does not enable features or modify the CMS.

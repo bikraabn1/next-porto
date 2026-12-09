@@ -31,7 +31,8 @@
 .navigation .navContact { color: var(--deep); background: var(--coral); font-weight: 500; padding-inline: 24px; }
 .navigation .navContact:hover { background: #ff8985; transform: translateY(-2px); }
 .menuButton { display: none; }
-.hero { padding: 92px 64px 0; max-width: 1600px; margin: auto; }
+.hero { position: relative; isolation: isolate; padding: 92px 64px 0; max-width: 1600px; margin: auto; }
+.hero::before { content: ''; position: absolute; inset: 0 calc((100% - 100vw) / 2); z-index: -1; pointer-events: none; background-image: url('/image/hero-grain.svg'), radial-gradient(ellipse at 88% 64%, transparent 49.8%, #c1d8d714 49.9%, #c1d8d714 50%, transparent 50.1%), radial-gradient(ellipse at 88% 64%, transparent 65.8%, #c1d8d70d 65.9%, #c1d8d70d 66%, transparent 66.1%); background-size: 160px 160px, 100% 100%, 100% 100%; }
 .heroMeta { display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 13px; color: #c1d8d7; margin-bottom: 32px; }
 .heroTitle { font-size: clamp(64px, 8.5vw, 136px); font-weight: 500; letter-spacing: -.045em; line-height: .99; transform: translateY(calc(var(--scroll) * -28px)); }
 .titleLine { display: block; overflow: clip; padding-bottom: .12em; margin-bottom: -.12em; }
