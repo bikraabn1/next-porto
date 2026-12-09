@@ -2,13 +2,13 @@
 
 import { useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
-import styles from './workshop.module.css'
+import styles from './portfolio.module.css'
 
 let memoryTheme: string | null = null
 function snapshot() {
   if (memoryTheme) return memoryTheme
   try {
-    const saved = localStorage.getItem('porto-preview-theme')
+    const saved = localStorage.getItem('porto-theme') || localStorage.getItem('porto-preview-theme')
     if (saved === 'light' || saved === 'dark') return saved
   } catch { /* Private browsing can block storage. */ }
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
@@ -32,7 +32,7 @@ export default function ThemeToggle({ theme }: { theme: string }) {
   function toggle() {
     const apply = () => {
       memoryTheme = theme === 'dark' ? 'light' : 'dark'
-      try { localStorage.setItem('porto-preview-theme', memoryTheme) } catch { /* Keep the theme for this tab when storage is unavailable. */ }
+      try { localStorage.setItem('porto-theme', memoryTheme) } catch { /* Keep the theme for this tab when storage is unavailable. */ }
       flushSync(() => window.dispatchEvent(new Event('porto-theme-change')))
     }
     if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

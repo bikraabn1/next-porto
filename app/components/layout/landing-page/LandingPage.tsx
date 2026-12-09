@@ -1,409 +1,201 @@
 'use client'
 
-import React from 'react'
-import { Project } from '@/app/types'
-import { PROJECT_DATAS } from '@/app/public/datas/projects'
-import { EXPERIENCE_DATAS, ExperienceItem } from '@/app/public/datas/experiences'
-import { HomePageSettings, CapabilityGroup } from '@/app/public/datas/pages'
-import { RevealOnScroll } from '@/app/components/ui/motion/RevealOnScroll'
-import { ScrollProgressSpine } from '@/app/components/ui/motion/ScrollProgressSpine'
-import { TextScramble } from '@/app/components/ui/motion/TextScramble'
-import { TicketOpening } from '@/app/components/ui/motion/TicketOpening'
-import { ProjectArtifactFrame } from '@/app/components/ui/motion/ProjectArtifactFrame'
-import { LivingTimelineTrack } from '@/app/components/ui/motion/LivingTimelineTrack'
-import { TelemetryMarquee } from '@/app/components/ui/motion/TelemetryMarquee'
-import { ScrollHorizontalName } from '@/app/components/ui/motion/ScrollHorizontalName'
-import { CapabilitiesAccordion } from '@/app/components/ui/motion/CapabilitiesAccordion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { FaArrowUpRightFromSquare } from 'react-icons/fa6'
+import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties, MouseEvent } from 'react'
+import type { ExperienceItem } from '@/app/public/datas/experiences'
+import type { CapabilityGroup, FeatureSettings, HomePageSettings } from '@/app/public/datas/pages'
+import type { Project } from '@/app/types'
+import styles from '@/app/components/site/portfolio.module.css'
+import Billiards from '@/app/components/site/Billiards'
+import ResponsiveProjectPreview, { hasResponsivePreview } from '@/app/components/site/ResponsiveProjectPreview'
+import { usePreviewTheme } from '@/app/components/site/ThemeToggle'
+
+const defaultCapabilities = [
+  { title: 'Interfaces', items: ['React & TypeScript', 'Next.js', 'Tailwind CSS', 'Responsive component systems'] },
+  { title: 'Real-time experiences', items: ['Socket.io & WebSockets', 'Zustand', 'Chat streaming', 'REST API integration'] },
+  { title: 'Services & delivery', items: ['Python & FastAPI', 'PostgreSQL', 'Automated testing', 'Git & CI/CD'] },
+]
 
 interface LandingPageProps {
-    initialProjects?: Project[]
-    pageSettings?: HomePageSettings
-    experiences?: ExperienceItem[]
-    capabilities?: CapabilityGroup[]
+  initialProjects: Project[]
+  experiences: ExperienceItem[]
+  pageSettings?: HomePageSettings
+  capabilities?: CapabilityGroup[]
+  features?: FeatureSettings
 }
 
-const LandingPage = ({
-    initialProjects,
-    pageSettings,
-    experiences,
-    capabilities,
-}: LandingPageProps = {}) => {
-    const projects = initialProjects || []
-    const headline = pageSettings?.headline || "Fullstack Developer crafting high-grade web applications, reactive architectures, and real-time interfaces"
-    const availabilityStatus = pageSettings?.availabilityStatus || "OPEN FOR ENGAGEMENTS"
-    const bio = pageSettings?.bio || "Currently operating as Fullstack Developer Intern at PT Tiga Serangkai Pustaka Mandiri — previously engineered production AI summaries and responsive systems at PT Adma Digital Solusi and real-time chatbots for PLN at PT Wiratek Solusi Asia."
-    const cmsUrl = process.env.NEXT_PUBLIC_CMS_URL || "http://localhost:5173"
-    const rawResumeUrl = pageSettings?.resumeUrl
-    const resumeUrl = !rawResumeUrl || rawResumeUrl === "/bikraabna.pdf"
-        ? `${cmsUrl}/api/cv.pdf?download=1`
-        : rawResumeUrl.startsWith("/api/")
-            ? `${cmsUrl}${rawResumeUrl}`
-            : rawResumeUrl
-    const marqueeText = pageSettings?.telemetryMarquee || "CHRONOLOGY // CAREER TRAJECTORY // PRODUCTION COMMITS // ARCHIVE VERIFICATION"
+function title(project: Project) {
+  return project.title.replace('`', '’')
+}
 
-    const starred = projects.filter((p) => p.featured)
-    const featureProjects = starred.length > 0 ? starred.slice(0, 2) : projects.slice(0, 2)
-    const secondaryProjects = projects
-        .filter((p) => !featureProjects.some((fp) => fp.title === p.title))
-        .slice(0, 4)
+function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={diagonal ? 'M6 18 18 6M6 6h12v12' : 'M4 12h15m-6-6 6 6-6 6'} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+}
 
-    const timelineList = (experiences || []).slice(0, 3)
+function ProjectLinks({ project }: { project: Project }) {
+  return <div className={styles.projectLinks}>
+    {project.webLink && <a href={project.webLink} target="_blank" rel="noopener noreferrer">Visit website <Arrow diagonal /></a>}
+    {project.githubLink && project.githubLink !== '#' && <a href={project.githubLink} target="_blank" rel="noopener noreferrer">View source <Arrow diagonal /></a>}
+    {project.isInternal && !project.webLink && <span>Internal project · No public demo</span>}
+  </div>
+}
 
-    const sectionOrder = pageSettings?.sectionOrder && pageSettings.sectionOrder.length > 0
-        ? pageSettings.sectionOrder
-        : ["hero", "deliverables", "matrix", "timeline"]
+export default function LandingPage({ initialProjects, experiences, pageSettings, capabilities: capabilityGroups, features }: LandingPageProps) {
+  const pinned = initialProjects.filter(project => project.featured)
+  const featured = (pinned.length ? pinned : initialProjects).slice(0, 2)
+  const archive = initialProjects.filter(project => !featured.includes(project))
+  const cmsUrl = process.env.NEXT_PUBLIC_CMS_URL || 'http://localhost:5173'
+  const configuredResume = pageSettings?.resumeUrl
+  const resumeUrl = !configuredResume || configuredResume === '/bikraabna.pdf'
+    ? `${cmsUrl}/api/cv.pdf?download=1`
+    : configuredResume.startsWith('/api/') ? `${cmsUrl}${configuredResume}` : configuredResume
+  const capabilities = capabilityGroups?.length
+    ? capabilityGroups.map(group => ({ title: group.title.charAt(0) + group.title.slice(1).toLowerCase(), items: group.skills.map(skill => skill.name) }))
+    : defaultCapabilities
+  const customHeadline = pageSettings?.headline && !pageSettings.headline.startsWith('Fullstack Developer crafting high-grade') ? pageSettings.headline : null
+  const sectionOrder = pageSettings?.sectionOrder?.length ? pageSettings.sectionOrder : ['hero', 'deliverables', 'matrix', 'timeline']
+  const theme = usePreviewTheme()
+  const root = useRef<HTMLElement>(null)
+  const hero = useRef<HTMLElement>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const lastTrigger = useRef<HTMLElement | null>(null)
+  const [selected, setSelected] = useState<Project | null>(null)
 
-    const renderHero = () => (
-        <section key="hero" className='px-6 sm:px-12 pt-16 sm:pt-24 pb-20 sm:pb-28 max-w-7xl mx-auto'>
-            <RevealOnScroll delay={0}>
-                <div className='flex items-center justify-between font-mono text-[11px] text-black/50 mb-12 sm:mb-16'>
-                    <div className='flex items-center gap-2'>
-                        <span className='text-signal font-bold'>[01]</span>
-                        <TextScramble text="STATEMENT OF CRAFT" delay={200} />
-                    </div>
-                    <div className='flex items-center gap-2 text-black/80'>
-                        <span className='uppercase font-medium'>{availabilityStatus}</span>
-                    </div>
-                </div>
-            </RevealOnScroll>
-
-            <div className='my-8 sm:my-12'>
-                <ScrollHorizontalName />
-            </div>
-
-            <div className='max-w-5xl'>
-                <RevealOnScroll delay={100}>
-                    <h1 className='text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-uncut font-black uppercase tracking-tighter leading-[0.92] text-black mb-10'>
-                        {headline.replace(/\.$/, '')}<span className='text-signal animate-pulse'>.</span>
-                    </h1>
-                </RevealOnScroll>
-
-                <RevealOnScroll delay={200}>
-                    <div className='grid grid-cols-1 md:grid-cols-12 gap-8 pt-8 border-t border-black/10 items-baseline'>
-                        <div className='md:col-span-8'>
-                            <p className='font-uncut text-lg sm:text-xl md:text-2xl text-black/80 font-normal leading-relaxed'>
-                                {bio}
-                            </p>
-                        </div>
-                        <div className='md:col-span-4 flex flex-col items-start md:items-end gap-3 font-mono text-xs font-bold'>
-                            <a
-                                href={resumeUrl}
-                                download='Bikra_Abna_CV.pdf'
-                                className='inline-flex items-center gap-2 text-black hover:text-signal transition-colors group'
-                            >
-                                <span>DOWNLOAD RESUME [PDF]</span>
-                                <span className='text-signal group-hover:translate-x-1 transition-transform'>&rarr;</span>
-                            </a>
-                            <Link
-                                href='/experience'
-                                className='inline-flex items-center gap-2 text-black/60 hover:text-black transition-colors group'
-                            >
-                                <span>VIEW EMPLOYMENT RECORD</span>
-                                <span className='group-hover:translate-x-1 transition-transform'>&rarr;</span>
-                            </Link>
-                        </div>
-                    </div>
-                </RevealOnScroll>
-            </div>
-        </section>
-    )
-
-    const renderDeliverables = () => (
-        <React.Fragment key="deliverables">
-            <TelemetryMarquee text={marqueeText} />
-
-            <section className='px-6 sm:px-12 py-20 sm:py-28 max-w-7xl mx-auto'>
-                <RevealOnScroll>
-                    <div className='flex items-end justify-between mb-16 sm:mb-20 pb-4 border-b border-black/10'>
-                        <div>
-                            <div className='font-mono text-[11px] text-signal font-bold mb-2 flex items-center gap-2'>
-                                <span>+</span> SECTION 02 // DELIVERABLES
-                            </div>
-                            <h2 className='text-3xl sm:text-5xl font-uncut font-black uppercase tracking-tight'>
-                                Selected Works
-                            </h2>
-                        </div>
-                        <Link
-                            href='/projects'
-                            className='font-mono text-xs uppercase font-bold text-black hover:text-signal transition-colors inline-flex items-center gap-1.5'
-                        >
-                            <span>FULL ARCHIVE ({projects.length})</span>
-                            <span>&rarr;</span>
-                        </Link>
-                    </div>
-                </RevealOnScroll>
-
-                <div className='space-y-28 sm:space-y-36 mb-28'>
-                    {featureProjects.map((project, idx) => {
-                        const isEven = idx % 2 === 0
-                        return (
-                            <RevealOnScroll key={project.title} delay={idx * 150}>
-                                <article className='grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 items-center'>
-                                    <div className={`lg:col-span-5 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                                        <div className='flex items-center gap-3 font-mono text-[10px] text-black/50 uppercase mb-4'>
-                                            <span className='text-signal font-bold'>NO. 0{idx + 1}</span>
-                                            <span>//</span>
-                                            <span>{project.isInternal ? 'INTERNAL ARCHIVE' : 'PRODUCTION WORK'}</span>
-                                        </div>
-
-                                        <h3 className='text-3xl sm:text-5xl font-uncut font-black uppercase tracking-tight mb-4 text-black'>
-                                            {project.title}
-                                        </h3>
-
-                                        <p className='font-uncut text-base sm:text-lg text-black/75 leading-relaxed mb-6 font-normal'>
-                                            {project.description}
-                                        </p>
-
-                                        <div className='flex flex-wrap gap-2 mb-8'>
-                                            {project.techStack.map((tech) => (
-                                                <span
-                                                    key={tech}
-                                                    className='font-mono text-[10px] px-2.5 py-1 bg-paper border border-black/10 text-black/80 uppercase'
-                                                >
-                                                    {tech}
-                                                </span>
-                                            ))}
-                                        </div>
-
-                                        <div className='flex items-center gap-6 font-mono text-xs font-bold'>
-                                            {project.githubLink && project.githubLink !== '#' && (
-                                                <a
-                                                    href={project.githubLink}
-                                                    target='_blank'
-                                                    rel='noopener noreferrer'
-                                                    className='inline-flex items-center gap-1.5 text-black hover:text-signal transition-colors'
-                                                >
-                                                    <span>SOURCE</span>
-                                                    <span className='text-signal'>&rarr;</span>
-                                                </a>
-                                            )}
-                                            {project.webLink ? (
-                                                <a
-                                                    href={project.webLink}
-                                                    target='_blank'
-                                                    rel='noopener noreferrer'
-                                                    className='inline-flex items-center gap-1.5 text-black hover:text-signal transition-colors'
-                                                >
-                                                    <span>LIVE PREVIEW</span>
-                                                    <FaArrowUpRightFromSquare className='text-[10px]' />
-                                                </a>
-                                            ) : (
-                                                <span className='text-black/40'>INTERNAL CONFIDENTIAL</span>
-                                            )}
-                                        </div>
-                                    </div>
-
-                                    <div className={`lg:col-span-7 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-                                        <ProjectArtifactFrame
-                                            badgeText={`FIG 0${idx + 1} // ARTIFACT REVEAL`}
-                                            className='w-full aspect-16/10 bg-paper border border-black/10 shadow-[0_8px_30px_rgba(0,0,0,0.04)]'
-                                        >
-                                            <Image
-                                                src={project.imageLink}
-                                                alt={project.title}
-                                                width={1000}
-                                                height={650}
-                                                className='w-full h-full object-cover'
-                                            />
-                                        </ProjectArtifactFrame>
-                                    </div>
-                                </article>
-                            </RevealOnScroll>
-                        )
-                    })}
-                </div>
-
-                <div className='pt-12 border-t border-black/10'>
-                    <div className='font-mono text-[10px] text-black/50 uppercase mb-6 flex items-center justify-between'>
-                        <span>SECONDARY CATALOG INDEX</span>
-                        <span>[ ✂ ]</span>
-                        <span>PRODUCTION SHIPPED</span>
-                    </div>
-
-                    <div className='divide-y divide-black/10 border-y border-black/10'>
-                        {secondaryProjects.map((project, idx) => (
-                            <RevealOnScroll key={project.title} delay={idx * 50}>
-                                <div className='py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center group hover:bg-black/[0.02] transition-colors px-2'>
-                                    <div className='md:col-span-1 font-mono text-xs text-signal font-bold'>
-                                        0{idx + 3} //
-                                    </div>
-
-                                    <div className='md:col-span-5 font-uncut font-bold text-lg sm:text-xl text-black group-hover:text-signal transition-colors uppercase'>
-                                        {project.title}
-                                    </div>
-
-                                    <div className='md:col-span-4 flex flex-wrap gap-1.5'>
-                                        {project.techStack.slice(0, 3).map((tech) => (
-                                            <span
-                                                key={tech}
-                                                className='font-mono text-[9px] px-2 py-0.5 border border-black/10 text-black/60 uppercase'
-                                            >
-                                                {tech}
-                                            </span>
-                                        ))}
-                                    </div>
-
-                                    <div className='md:col-span-2 flex justify-start md:justify-end font-mono text-xs font-bold'>
-                                        {project.webLink ? (
-                                            <a
-                                                href={project.webLink}
-                                                target='_blank'
-                                                rel='noopener noreferrer'
-                                                className='inline-flex items-center gap-1.5 text-black hover:text-signal transition-colors'
-                                            >
-                                                <span>LIVE</span>
-                                                <FaArrowUpRightFromSquare className='text-[10px]' />
-                                            </a>
-                                        ) : (
-                                            <span className='text-black/40'>INTERNAL</span>
-                                        )}
-                                    </div>
-                                </div>
-                            </RevealOnScroll>
-                        ))}
-                    </div>
-                </div>
-            </section>
-        </React.Fragment>
-    )
-
-    const renderMatrix = () => (
-        <React.Fragment key="matrix">
-            <TelemetryMarquee text="SYSTEM BENCHMARK // CAPABILITIES MATRIX // REACT 19 // NEXT.JS TURBOPACK // STRICT TYPE-SAFETY" />
-
-            <section className='px-6 sm:px-12 py-20 sm:py-28 max-w-7xl mx-auto'>
-                <RevealOnScroll>
-                    <div className='flex items-end justify-between mb-16 pb-4 border-b border-black/10'>
-                        <div>
-                            <div className='font-mono text-[11px] text-signal font-bold mb-2 flex items-center gap-2'>
-                                <span>+</span> SECTION 03 // TECHNICAL MATRIX
-                            </div>
-                            <h2 className='text-3xl sm:text-5xl font-uncut font-black uppercase tracking-tight'>
-                                Capabilities & Disciplines
-                            </h2>
-                        </div>
-                        <span className='font-mono text-[10px] text-black/50 uppercase hidden sm:inline'>
-                            VER 2026.04 // TYPE-SAFE
-                        </span>
-                    </div>
-                </RevealOnScroll>
-
-                <CapabilitiesAccordion groups={capabilities} />
-            </section>
-        </React.Fragment>
-    )
-
-    const renderTimeline = () => (
-        <React.Fragment key="timeline">
-            <TelemetryMarquee text="CHRONOLOGY // CAREER TRAJECTORY // PRODUCTION COMMITS // ARCHIVE VERIFICATION" />
-
-            <section className='px-6 sm:px-12 py-20 sm:py-28 max-w-7xl mx-auto'>
-                <div className='max-w-4xl'>
-                    <RevealOnScroll>
-                        <div className='font-mono text-[11px] text-signal font-bold mb-2 flex items-center gap-2'>
-                            <span>+</span> SECTION 04 // TIMELINE
-                        </div>
-                        <h2 className='text-3xl sm:text-5xl font-uncut font-black uppercase tracking-tight mb-12'>
-                            Career History
-                        </h2>
-                    </RevealOnScroll>
-
-                    <LivingTimelineTrack>
-                        <div className='space-y-14'>
-                            {timelineList.map((exp, idx) => {
-                                const isFirst = idx === 0
-                                return (
-                                    <RevealOnScroll key={`${exp.company}-${exp.period}`} delay={(idx + 1) * 100}>
-                                        <div className='relative'>
-                                            {isFirst ? (
-                                                <span className='absolute -left-7 sm:-left-10 top-1.5 w-3 h-3 rounded-full bg-signal shadow-[0_0_12px_rgba(255,0,0,0.8)] animate-pulse ring-4 ring-white z-10'></span>
-                                            ) : (
-                                                <span className='absolute -left-7 sm:-left-10 top-1.5 w-3 h-3 rounded-full bg-black ring-4 ring-white z-10'></span>
-                                            )}
-
-                                            <div className={`font-mono text-[11px] uppercase mb-1 flex items-center gap-2 ${isFirst ? 'text-signal font-bold' : 'text-black/50'}`}>
-                                                <span>{exp.period}</span>
-                                                {isFirst && <span className='text-black/30'>// ACTIVE ROLE</span>}
-                                            </div>
-
-                                            <h3 className='text-2xl sm:text-3xl font-uncut font-bold uppercase text-black'>
-                                                {exp.role}
-                                            </h3>
-
-                                            <div className='font-mono text-xs text-black/80 font-bold mb-3'>
-                                                {exp.company}
-                                            </div>
-
-                                            <p className='font-uncut text-sm sm:text-base text-black/75 leading-relaxed'>
-                                                {exp.highlights[0] || ''}
-                                            </p>
-                                        </div>
-                                    </RevealOnScroll>
-                                )
-                            })}
-                        </div>
-                    </LivingTimelineTrack>
-                </div>
-            </section>
-        </React.Fragment>
-    )
-
-    const sectionsMap: Record<string, () => React.ReactNode> = {
-        hero: renderHero,
-        deliverables: renderDeliverables,
-        matrix: renderMatrix,
-        timeline: renderTimeline,
+  useEffect(() => {
+    const element = root.current
+    if (!element) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    let heroHeight = hero.current?.offsetHeight || window.innerHeight
+    const update = () => {
+      frame = 0
+      element.style.setProperty('--scroll', reduced.matches ? '0' : String(Math.min(1, window.scrollY / heroHeight)))
     }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    const onResize = () => {
+      heroHeight = hero.current?.offsetHeight || window.innerHeight
+      onScroll()
+    }
+    element.dataset.motion = 'enabled'
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          (entry.target as HTMLElement).dataset.visible = 'true'
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12 })
+    element.querySelectorAll('[data-reveal]').forEach(item => observer.observe(item))
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
+    reduced.addEventListener('change', onScroll)
+    update()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+      reduced.removeEventListener('change', onScroll)
+      cancelAnimationFrame(frame)
+      delete element.dataset.motion
+    }
+  }, [])
 
-    return (
-        <main className='w-full min-h-screen bg-background text-foreground relative'>
-            <TicketOpening />
+  useEffect(() => {
+    const element = dialog.current
+    if (!selected || !element) return
+    element.showModal()
+    element.scrollTop = 0
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      element.close()
+      document.body.style.overflow = overflow
+      lastTrigger.current?.focus()
+    }
+  }, [selected])
 
-            <ScrollProgressSpine />
+  function openProject(project: Project, trigger: HTMLElement) {
+    lastTrigger.current = trigger
+    setSelected(project)
+  }
 
-            {sectionOrder.map((secId) => {
-                const renderer = sectionsMap[secId]
-                return renderer ? renderer() : null
-            })}
+  function navigate(event: MouseEvent<HTMLAnchorElement>) {
+    const destination = document.getElementById(event.currentTarget.hash.slice(1))
+    if (!destination) return
+    event.preventDefault()
+    destination.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+    window.history.replaceState(null, '', event.currentTarget.hash)
+    destination.focus({ preventScroll: true })
+  }
 
-            <footer className='border-t border-black/10 px-6 sm:px-12 py-12 sm:py-16 bg-background font-mono text-xs text-black/70'>
-                <div className='max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-8'>
-                    <div className='flex items-center gap-3 font-uncut font-bold text-base text-black'>
-                        <span className='w-2 h-2 rounded-full bg-signal inline-block'></span>
-                        <span>BIKRA ABNA FILQIYAST DZAKI</span>
-                    </div>
+  return <main className={styles.page} ref={root} data-theme={theme}>
+    <section data-home-section="hero" hidden={!sectionOrder.includes('hero')} style={{ order: sectionOrder.indexOf('hero') }} className={styles.hero} ref={hero} aria-labelledby="hero-title">
+      <div className={styles.heroMeta}><span>Independent thinking. Fullstack development.</span><span>Portfolio / Selected work</span></div>
+      <h1 id="hero-title" tabIndex={-1} className={styles.heroTitle}>{customHeadline || <><span className={styles.titleLine}><span>Complex systems.</span></span><span className={styles.titleLine}><span>Clear interfaces<span className={styles.coral}>.</span></span></span></>}</h1>
+      <div className={styles.heroBottom}>
+        <div className={styles.heroCopy}>
+          <p>I’m Bikra Abna, a fullstack developer turning ideas into web applications people can actually use.</p>
+          <a className={styles.primary} href="#work" onClick={navigate}>Explore my work <Arrow diagonal /></a>
+          <a className={styles.heroAbout} href="#about" onClick={navigate}>A little about me</a>
+        </div>
+        {featured.length > 0 && <div className={styles.deck} aria-label="Featured project previews">
+          {featured[1] && <div className={styles.backCard} aria-hidden="true"><Image src={featured[1].imageLink} alt="" width={700} height={430} sizes="(max-width: 767px) 75vw, 500px" /></div>}
+          <button className={styles.frontCard} type="button" aria-haspopup="dialog" aria-label={`Open ${title(featured[0])} project`} onClick={event => openProject(featured[0], event.currentTarget)}>
+            <span className={styles.previewBar}><span>{title(featured[0])}</span><span>Product interface <Arrow diagonal /></span></span>
+            <Image src={featured[0].imageLink} alt={`${title(featured[0])} interface`} width={900} height={550} priority sizes="(max-width: 767px) 85vw, 650px" />
+            <span className={styles.previewCaption}>Real-time conversations, thoughtfully built.</span>
+          </button>
+          <span className={styles.deckNote}>A few things I’ve helped bring to life</span>
+        </div>}
+      </div>
+      <div className={styles.heroFooter}><span>Frontend · Backend · Everything in between</span><a href="#work" onClick={navigate}>Scroll to discover <span aria-hidden="true">↓</span></a></div>
+    </section>
 
-                    <div className='text-black/50 text-[11px]'>
-                        DESIGNED ON SWISS EDITORIAL DISCIPLINE. ZERO CORPORATE SLOP.
-                    </div>
+    <section data-home-section="deliverables" hidden={!sectionOrder.includes('deliverables')} style={{ order: sectionOrder.indexOf('deliverables') }} id="work" tabIndex={-1} className={styles.work} aria-labelledby="work-title">
+      <div className={styles.sectionHeading} data-reveal><p className={styles.sectionLabel}>01 / Selected work</p><h2 id="work-title">A little less talk.<br />A little more <span>building.</span></h2><p>Real applications. Different challenges.<br />Here’s where I’ve put my skills to work.</p></div>
+      <div className={styles.projectStack}>
+        {featured.map((project, index) => <article key={project.title} className={`${styles.featureCard} ${index === 1 ? styles.featureCardSecond : ''}`} style={{ '--card-order': index } as CSSProperties}>
+          <div className={styles.featureCopy}>
+            <div className={styles.featureMeta}><span>0{index + 1}</span><span>{project.isInternal ? 'Team project' : 'Personal project'}</span></div>
+            <div><h3>{title(project)}</h3><p className={styles.featureSubtitle}>{project.isInternal ? 'My contribution to a shared product.' : 'From idea to a working application.'}</p></div>
+            <p className={styles.contribution}>{project.description}</p>
+            <div className={styles.featureBottom}><span>{project.techStack.slice(0, 3).join(' · ')}</span><button type="button" aria-haspopup="dialog" onClick={event => openProject(project, event.currentTarget)}>Project notes <Arrow diagonal /></button></div>
+          </div>
+          <button className={styles.featureMedia} type="button" aria-label={`Open ${title(project)} project`} aria-haspopup="dialog" onClick={event => openProject(project, event.currentTarget)}>{project.webLink && hasResponsivePreview(project.webLink) ? <ResponsiveProjectPreview url={project.webLink} name={title(project)} /> : <Image src={project.imageLink} alt={`${title(project)} interface`} width={1000} height={700} sizes="(max-width: 767px) 90vw, 60vw" />}<span className={styles.mediaArrow}><Arrow diagonal /></span></button>
+        </article>)}
+      </div>
+      <Billiards />
+      {archive.length > 0 && <details className={styles.archive}>
+        <summary><span>More from the archive <span className={styles.archiveCount}>{String(archive.length).padStart(2, '0')}</span></span><span className={styles.archivePlus} aria-hidden="true">+</span></summary>
+        <div className={styles.archiveRows}>{archive.map((project, index) => <button type="button" key={project.title} aria-haspopup="dialog" className={styles.archiveRow} onClick={event => openProject(project, event.currentTarget)}><span className={styles.archiveNumber}>{String(index + 3).padStart(2, '0')}</span><span>{title(project)}</span><span className={styles.archiveTech}>{project.techStack.slice(0, 2).join(' / ')}</span><Arrow diagonal /></button>)}</div>
+      </details>}
+      {features?.enableProjectsPage !== false && <Link href="/projects" className={styles.archiveLink}>View complete project archive <Arrow diagonal /></Link>}
+    </section>
 
-                    <div className='flex items-center gap-6 font-bold uppercase text-black'>
-                        <a
-                            href='https://github.com/bikraabna'
-                            target='_blank'
-                            rel='noopener noreferrer'
-                            className='hover:text-signal transition-colors inline-flex items-center gap-1'
-                        >
-                            <span>GITHUB</span>
-                            <span className='text-signal'>&rarr;</span>
-                        </a>
-                        <a
-                            href='https://linkedin.com/in/bikraabna'
-                            target='_blank'
-                            rel='noopener noreferrer'
-                            className='hover:text-signal transition-colors inline-flex items-center gap-1'
-                        >
-                            <span>LINKEDIN</span>
-                            <span className='text-signal'>&rarr;</span>
-                        </a>
-                    </div>
-                </div>
-            </footer>
-        </main>
-    )
+    <section data-home-section="matrix" hidden={!sectionOrder.includes('matrix')} style={{ order: sectionOrder.indexOf('matrix') }} id="about" tabIndex={-1} className={styles.about} aria-labelledby="about-title">
+      <div className={styles.aboutIntro} data-reveal><p className={styles.sectionLabel}>02 / Behind the work</p><h2 id="about-title">A developer.<br />A curious mind.<br /><span>Always building.</span></h2></div>
+      <div className={styles.aboutCopy} data-reveal><p>I like figuring out how things work. Then making them work a little better.</p><p>{pageSettings?.bio || "I’m Bikra Abna Filqiyast Dzaki. I work across frontend and backend development, with experience in real-time applications, AI feature integration, and automated testing."}</p><p>From a responsive layout to a streaming conversation, I care about the details that make an application feel right.</p><a href={resumeUrl} download="Bikra_Abna_CV.pdf" className={styles.outlineButton}>Download resume <span aria-hidden="true">↓</span></a></div>
+      <div id="capabilities" tabIndex={-1} className={styles.capabilities} aria-label="Capabilities">{capabilities.map((group, index) => <details key={group.title} className={styles.capability} open={index === 0} data-reveal style={{ '--delay': `${index * 70}ms` } as CSSProperties}><summary><span className={styles.capabilityNumber}>0{index + 1}</span><span>{group.title}</span><span className={styles.capabilityPlus} aria-hidden="true">+</span></summary><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></details>)}</div>
+    </section>
+
+    <section data-home-section="timeline" hidden={!sectionOrder.includes('timeline')} style={{ order: sectionOrder.indexOf('timeline') }} id="career" tabIndex={-1} className={styles.career} aria-labelledby="career-title">
+      <div className={styles.careerHeading} data-reveal><p className={styles.sectionLabel}>03 / Along the way</p><h2 id="career-title">Good work comes<br />from <span>doing the work.</span></h2>{features?.enableExperiencePage !== false && <Link href="/experience" className={styles.outlineButton}>Full experience <Arrow diagonal /></Link>}</div>
+      <ol className={styles.timeline}>{experiences.slice(0, 3).map((experience, index) => <li key={experience.company} data-reveal style={{ '--delay': `${index * 70}ms` } as CSSProperties}><p className={styles.period}>{experience.period}</p><h3>{experience.role}</h3><p className={styles.company}>{experience.company}</p><p className={styles.experienceDescription}>{experience.highlights[0]}</p></li>)}</ol>
+    </section>
+
+    <footer id="contact" tabIndex={-1} className={styles.contact}>
+      <div className={styles.contactTop}><p className={styles.sectionLabel}>04 / Your turn</p><p>Have a project, a role,<br />or just a good question?</p></div>
+      <h2 data-reveal>Let’s make<br /><span>something work.</span></h2>
+      <div className={styles.contactActions}><a href="https://linkedin.com/in/bikraabna" target="_blank" rel="noopener noreferrer" className={styles.primary}>Talk on LinkedIn <Arrow diagonal /></a><a href="https://github.com/bikraabna" target="_blank" rel="noopener noreferrer" className={styles.githubLink}>Find me on GitHub <Arrow diagonal /></a></div>
+      <div className={styles.footerBottom}><span>Bikra Abna Filqiyast Dzaki</span><a href="https://github.com/bikraabna" target="_blank" rel="noopener noreferrer">GitHub <Arrow diagonal /></a><a href="#hero-title" onClick={navigate}>Back to top ↑</a></div>
+    </footer>
+
+    <dialog ref={dialog} className={styles.dialog} aria-labelledby="project-dialog-title" onCancel={() => setSelected(null)} onClick={event => { if (event.target === event.currentTarget) setSelected(null) }}>
+      {selected && <div className={styles.dialogInner}><header className={styles.dialogHeader}><span>Project notes</span><button type="button" autoFocus aria-label="Close project" onClick={() => setSelected(null)}>Close <span aria-hidden="true">×</span></button></header><h2 id="project-dialog-title">{title(selected)}</h2>{selected.webLink && hasResponsivePreview(selected.webLink) ? <ResponsiveProjectPreview url={selected.webLink} name={title(selected)} /> : <Image className={styles.dialogImage} src={selected.imageLink} alt={`${title(selected)} interface`} width={1000} height={650} sizes="(max-width: 767px) 90vw, 700px" />}<p className={styles.dialogLabel}>{selected.isInternal ? 'Team project / My contribution' : 'Personal project'}</p><p className={styles.dialogDescription}>{selected.title.includes('Portfolio') ? 'My personal portfolio, built with Next.js, React, TypeScript, and Tailwind CSS.' : selected.description}</p><ul className={styles.tags} aria-label="Technologies">{selected.techStack.map(tech => <li key={tech}>{tech}</li>)}</ul><ProjectLinks project={selected} /></div>}
+    </dialog>
+  </main>
 }
-
-export default LandingPage

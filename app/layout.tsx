@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
-import { Martian_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
-import Navbar from "./components/ui/navigation/Navigation";
+import SiteShell from "./components/site/SiteShell";
 import PreviewPageTransitions from "./components/layout/PreviewPageTransitions";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getFeatureSettings } from "./public/datas/pages";
 
-const martianMono = Martian_Mono({
-  variable: "--font-martian-mono",
-  subsets: ["latin"],
-});
-
-const uncutSans = localFont({
-  src: "../public/fonts/UncutSans/UncutSans-Variable.woff2",
-  variable: "--font-uncut-sans",
-  display: "swap",
+const interTight = localFont({
+  src: '../public/fonts/InterTight/InterTight.ttf',
+  variable: '--font-preview',
+  weight: '100 900',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -85,11 +80,10 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${uncutSans.variable} ${martianMono.variable} antialiased selection:bg-signal selection:text-white`}
+        className={interTight.variable}
       >
         <PreviewPageTransitions>
-          <Navbar features={features} />
-          {children}
+          <SiteShell features={features}>{children}</SiteShell>
         </PreviewPageTransitions>
         <SpeedInsights />
       </body>

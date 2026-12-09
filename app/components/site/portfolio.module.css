@@ -299,3 +299,13 @@
   .navigation { background: var(--header-background); }
 }
 @media (prefers-reduced-motion: reduce) { .page, .page * { transition: none !important; } }
+
+.page { overflow: clip; display: flex; flex-direction: column; }
+.page [hidden] { display: none !important; }
+.hero { width: 100%; }
+.contact { order: 99; }
+.header { color: #fff; }
+.featureMedia > figure { width: 100%; align-self: center; }
+.featureMedia:has(figure) { padding: 20px; }
+.featureMedia figure img { min-height: 0; border-radius: 0; transform: none; }
+.featureMedia figure figcaption { display: none; }

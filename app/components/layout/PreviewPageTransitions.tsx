@@ -8,13 +8,11 @@ import styles from './PreviewPageTransitions.module.css'
 export default function PreviewPageTransitions({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()
-  const previewSession = useRef(false)
   const pending = useRef<string | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [covering, setCovering] = useState(false)
 
   useEffect(() => {
-    if (pathname === '/test') previewSession.current = true
     if (pending.current === pathname) {
       pending.current = null
       if (timer.current) clearTimeout(timer.current)
@@ -29,7 +27,7 @@ export default function PreviewPageTransitions({ children }: { children: ReactNo
     const anchor = (event.target as Element).closest<HTMLAnchorElement>('a[href]')
     if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return
     const destination = new URL(anchor.href, window.location.href)
-    if (destination.origin !== window.location.origin || destination.pathname === pathname || (!previewSession.current && destination.pathname !== '/test')) return
+    if (destination.origin !== window.location.origin || destination.pathname === pathname) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     event.preventDefault()
     if (pending.current) return

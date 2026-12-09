@@ -1,25 +1,27 @@
 import LandingPage from "./components/layout/landing-page/LandingPage";
 import { getProjects } from "./public/datas/projects";
 import { getExperiences } from "./public/datas/experiences";
-import { getPageSettings, HomePageSettings, CapabilityGroup } from "./public/datas/pages";
+import { getPageSettings, getFeatureSettings, HomePageSettings, CapabilityGroup } from "./public/datas/pages";
 
 export default async function Home() {
-  const [projects, homeSettings, experiences, capabilities] = await Promise.all([
+  const [projects, homeSettings, experiences, capabilities, features] = await Promise.all([
     getProjects(),
     getPageSettings<HomePageSettings>("home"),
     getExperiences(),
     getPageSettings<CapabilityGroup[]>("capabilities"),
+    getFeatureSettings(),
   ]);
 
   return (
-    <div className="flex bg-background font-sans">
+    <>
       <LandingPage
+        features={features}
         initialProjects={projects}
         pageSettings={homeSettings || undefined}
         experiences={experiences}
         capabilities={capabilities || undefined}
       />
-    </div>
+    </>
   );
 }
 
