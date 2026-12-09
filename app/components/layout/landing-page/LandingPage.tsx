@@ -146,7 +146,7 @@ export default function LandingPage({ initialProjects, experiences, pageSettings
           {featured[1] && <div className={styles.backCard} aria-hidden="true"><Image src={featured[1].imageLink} alt="" width={700} height={430} sizes="(max-width: 767px) 75vw, 500px" /></div>}
           <button className={styles.frontCard} type="button" aria-haspopup="dialog" aria-label={`Open ${title(featured[0])} project`} onClick={event => openProject(featured[0], event.currentTarget)}>
             <span className={styles.previewBar}><span>{title(featured[0])}</span><span>Product interface <Arrow diagonal /></span></span>
-            <Image src={featured[0].imageLink} alt={`${title(featured[0])} interface`} width={900} height={550} priority sizes="(max-width: 767px) 85vw, 650px" />
+            {featured[0].webLink ? <ResponsiveProjectPreview url={featured[0].webLink} name={title(featured[0])} image={featured[0].imageLink} priority /> : <Image src={featured[0].imageLink} alt={`${title(featured[0])} interface`} width={900} height={550} priority sizes="(max-width: 767px) 85vw, 650px" />}
             <span className={styles.previewCaption}>Real-time conversations, thoughtfully built.</span>
           </button>
           <span className={styles.deckNote}>A few things I’ve helped bring to life</span>

@@ -311,3 +311,7 @@
 .featureMedia figure figcaption { display: none; }
 
 .featureMedia figure img { height: auto; aspect-ratio: auto; object-fit: contain; }
+
+.frontCard figure img { height: auto; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; }
+.frontCard figure figcaption { display: none; }
+.navigation a[aria-current=page] { background: #ffffff1a; }
