@@ -11,7 +11,9 @@ export default function ErrorBoundary({
     reset: () => void
 }) {
     useEffect(() => {
-        console.error('Unhandled runtime error:', error)
+        if (process.env.NODE_ENV === 'development') {
+            console.error('Unhandled runtime error:', error)
+        }
     }, [error])
 
     return (

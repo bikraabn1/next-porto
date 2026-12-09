@@ -3,6 +3,7 @@ import { Martian_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "./components/ui/navigation/Navigation";
+import PreviewPageTransitions from "./components/layout/PreviewPageTransitions";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getFeatureSettings } from "./public/datas/pages";
 
@@ -26,11 +27,14 @@ export const metadata: Metadata = {
   description: "Web Portfolio by Bikra Abna",
   keywords: [
     "Bikra Abna Filqiyast Dzaki",
+    "Bikra Abna",
     "Bikra",
     "Front-End Developer",
+    "Fullstack Developer",
     "React Developer",
     "Next.js Developer",
     "Web Developer Indonesia",
+    
   ],
   authors: [{
     name: "Bikra Abna Filqiyast Dzaki"
@@ -41,7 +45,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico' },
+      { url: '/favicon-circle-red.png', type: 'image/png', sizes: '512x512' },
       { url: '/icon.png', type: 'image/png', sizes: '512x512' },
     ],
     apple: [
@@ -83,8 +87,10 @@ export default async function RootLayout({
       <body
         className={`${uncutSans.variable} ${martianMono.variable} antialiased selection:bg-signal selection:text-white`}
       >
-        <Navbar features={features} />
-        {children}
+        <PreviewPageTransitions>
+          <Navbar features={features} />
+          {children}
+        </PreviewPageTransitions>
         <SpeedInsights />
       </body>
     </html>

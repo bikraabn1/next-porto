@@ -49,7 +49,7 @@ const Chats = () => {
 
             {error && (
                 <div className="mx-6 mt-4 p-3 font-mono text-xs text-signal border border-signal/20 bg-signal/5">
-                    ERROR: {error.message}
+                    ERROR: {process.env.NODE_ENV === 'development' ? error.message : 'Unable to reach Jackson Bot. Please try again.'}
                 </div>
             )}
 

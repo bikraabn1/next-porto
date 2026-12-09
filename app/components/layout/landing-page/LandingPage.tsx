@@ -35,7 +35,13 @@ const LandingPage = ({
     const headline = pageSettings?.headline || "Fullstack Developer crafting high-grade web applications, reactive architectures, and real-time interfaces"
     const availabilityStatus = pageSettings?.availabilityStatus || "OPEN FOR ENGAGEMENTS"
     const bio = pageSettings?.bio || "Currently operating as Fullstack Developer Intern at PT Tiga Serangkai Pustaka Mandiri — previously engineered production AI summaries and responsive systems at PT Adma Digital Solusi and real-time chatbots for PLN at PT Wiratek Solusi Asia."
-    const resumeUrl = pageSettings?.resumeUrl || "/bikraabna.pdf"
+    const cmsUrl = process.env.NEXT_PUBLIC_CMS_URL || "http://localhost:5173"
+    const rawResumeUrl = pageSettings?.resumeUrl
+    const resumeUrl = !rawResumeUrl || rawResumeUrl === "/bikraabna.pdf"
+        ? `${cmsUrl}/api/cv.pdf?download=1`
+        : rawResumeUrl.startsWith("/api/")
+            ? `${cmsUrl}${rawResumeUrl}`
+            : rawResumeUrl
     const marqueeText = pageSettings?.telemetryMarquee || "CHRONOLOGY // CAREER TRAJECTORY // PRODUCTION COMMITS // ARCHIVE VERIFICATION"
 
     const starred = projects.filter((p) => p.featured)

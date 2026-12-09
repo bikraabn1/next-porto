@@ -16,6 +16,8 @@ interface NavigationProps {
 const Navigation = ({ features }: NavigationProps) => {
     const pathname = usePathname()
 
+    if (pathname === "/test") return null
+
     const menus = [
         { label: 'Index', href: '/' },
         ...(features?.enableProjectsPage !== false ? [{ label: 'Projects', href: '/projects' }] : []),
@@ -30,7 +32,7 @@ const Navigation = ({ features }: NavigationProps) => {
                 className="flex items-center gap-2.5 font-uncut font-bold text-base tracking-tight text-black group"
             >
                 <Image
-                    src="/logo-header.png"
+                    src="/favicon-circle-red.png"
                     alt="Bikra Abna Logo"
                     width={26}
                     height={26}
@@ -38,7 +40,7 @@ const Navigation = ({ features }: NavigationProps) => {
                     priority
                 />
                 <span>BIKRA ABNA</span>
-                <span className="hidden sm:inline text-black/30 font-mono text-[10px] font-normal">// STUDIO</span>
+                <span className="hidden sm:inline text-black/30 font-mono text-[10px] font-normal">{'// STUDIO'}</span>
             </Link>
 
             <div className="flex items-center gap-8">
