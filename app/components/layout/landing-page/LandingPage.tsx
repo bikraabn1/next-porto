@@ -10,6 +10,7 @@ import type { Project } from '@/app/types'
 import styles from '@/app/components/site/portfolio.module.css'
 import Billiards from '@/app/components/site/Billiards'
 import ResponsiveProjectPreview from '@/app/components/site/ResponsiveProjectPreview'
+import { projectPreview } from '@/app/public/datas/project-previews'
 import { usePreviewTheme } from '@/app/components/site/ThemeToggle'
 
 const defaultCapabilities = [
@@ -147,7 +148,7 @@ export default function LandingPage({ initialProjects, experiences, pageSettings
           {featured[1] && <div className={styles.backCard} aria-hidden="true"><Image src={featured[1].imageLink} alt="" width={700} height={430} sizes="(max-width: 767px) 75vw, 500px" /></div>}
           <button className={styles.frontCard} type="button" aria-haspopup="dialog" aria-label={`Open ${title(featured[0])} project`} onClick={event => openProject(featured[0], event.currentTarget)}>
             <span className={styles.previewBar}><span>{title(featured[0])}</span><span>Product interface <Arrow diagonal /></span></span>
-            {featured[0].webLink ? <ResponsiveProjectPreview url={featured[0].webLink} name={title(featured[0])} image={featured[0].imageLink} priority /> : <Image src={featured[0].imageLink} alt={`${title(featured[0])} interface`} width={900} height={550} priority sizes="(max-width: 767px) 85vw, 650px" />}
+            {featured[0].webLink || projectPreview(featured[0].slug, featured[0].imageLink) || !featured[0].imageLink ? <ResponsiveProjectPreview slug={featured[0].slug} url={featured[0].webLink} name={title(featured[0])} image={featured[0].imageLink} priority /> : <Image src={featured[0].imageLink} alt={`${title(featured[0])} interface`} width={900} height={550} priority sizes="(max-width: 767px) 85vw, 650px" />}
             <span className={styles.previewCaption}>Real-time conversations, thoughtfully built.</span>
           </button>
           <span className={styles.deckNote}>A few things I’ve helped bring to life</span>
@@ -166,7 +167,7 @@ export default function LandingPage({ initialProjects, experiences, pageSettings
             <p className={styles.contribution}>{project.description}</p>
             <div className={styles.featureBottom}><span>{project.techStack.slice(0, 3).join(' · ')}</span><button type="button" aria-haspopup="dialog" onClick={event => openProject(project, event.currentTarget)}>Project notes <Arrow diagonal /></button></div>
           </div>
-          <button className={styles.featureMedia} type="button" aria-label={`Open ${title(project)} project`} aria-haspopup="dialog" onClick={event => openProject(project, event.currentTarget)}>{project.webLink ? <ResponsiveProjectPreview url={project.webLink} name={title(project)} image={project.imageLink} /> : <Image src={project.imageLink} alt={`${title(project)} interface`} width={1000} height={700} sizes="(max-width: 767px) 90vw, 60vw" />}<span className={styles.mediaArrow}><Arrow diagonal /></span></button>
+          <button className={styles.featureMedia} type="button" aria-label={`Open ${title(project)} project`} aria-haspopup="dialog" onClick={event => openProject(project, event.currentTarget)}>{project.webLink || projectPreview(project.slug, project.imageLink) || !project.imageLink ? <ResponsiveProjectPreview slug={project.slug} url={project.webLink} name={title(project)} image={project.imageLink} /> : <Image src={project.imageLink} alt={`${title(project)} interface`} width={1000} height={700} sizes="(max-width: 767px) 90vw, 60vw" />}<span className={styles.mediaArrow}><Arrow diagonal /></span></button>
         </article>)}
       </div>
       <Billiards />
@@ -196,7 +197,7 @@ export default function LandingPage({ initialProjects, experiences, pageSettings
     </footer>
 
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="project-dialog-title" onCancel={() => setSelected(null)} onClick={event => { if (event.target === event.currentTarget) setSelected(null) }}>
-      {selected && <div className={styles.dialogInner}><header className={styles.dialogHeader}><span>Project notes</span><button type="button" autoFocus aria-label="Close project" onClick={() => setSelected(null)}>Close <span aria-hidden="true">×</span></button></header><h2 id="project-dialog-title">{title(selected)}</h2>{selected.webLink ? <ResponsiveProjectPreview url={selected.webLink} name={title(selected)} image={selected.imageLink} /> : <Image className={styles.dialogImage} src={selected.imageLink} alt={`${title(selected)} interface`} width={1000} height={650} sizes="(max-width: 767px) 90vw, 700px" />}<p className={styles.dialogLabel}>{selected.isInternal ? 'Team project / My contribution' : 'Personal project'}</p><p className={styles.dialogDescription}>{selected.title.includes('Portfolio') ? 'My personal portfolio, built with Next.js, React, TypeScript, and Tailwind CSS.' : selected.description}</p><ul className={styles.tags} aria-label="Technologies">{selected.techStack.map(tech => <li key={tech}>{tech}</li>)}</ul><ProjectLinks project={selected} /></div>}
+      {selected && <div className={styles.dialogInner}><header className={styles.dialogHeader}><span>Project notes</span><button type="button" autoFocus aria-label="Close project" onClick={() => setSelected(null)}>Close <span aria-hidden="true">×</span></button></header><h2 id="project-dialog-title">{title(selected)}</h2>{selected.webLink || projectPreview(selected.slug, selected.imageLink) || !selected.imageLink ? <ResponsiveProjectPreview slug={selected.slug} url={selected.webLink} name={title(selected)} image={selected.imageLink} /> : <Image className={styles.dialogImage} src={selected.imageLink} alt={`${title(selected)} interface`} width={1000} height={650} sizes="(max-width: 767px) 90vw, 700px" />}<p className={styles.dialogLabel}>{selected.isInternal ? 'Team project / My contribution' : 'Personal project'}</p><p className={styles.dialogDescription}>{selected.title.includes('Portfolio') ? 'My personal portfolio, built with Next.js, React, TypeScript, and Tailwind CSS.' : selected.description}</p><ul className={styles.tags} aria-label="Technologies">{selected.techStack.map(tech => <li key={tech}>{tech}</li>)}</ul><ProjectLinks project={selected} /></div>}
     </dialog>
   </main>
 }

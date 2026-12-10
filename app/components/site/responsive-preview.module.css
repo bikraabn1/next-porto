@@ -1,7 +1,7 @@
 .figure { width: 100%; margin: 0; }
 .composition { position: relative; aspect-ratio: 1.45; padding: 12px; overflow: hidden; border-radius: 20px; background: var(--ice); }
 .device { position: absolute; overflow: hidden; }
-.device img { display: block; width: 100%; height: auto; }
+.figure .device img { display: block; width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
 .desktop { width: 85%; left: 2%; top: 5%; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 28px #001d1d20; }
 .safariBar { min-height: 28px; display: flex; align-items: center; gap: 12px; padding: 6px 10px; background: var(--surface); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 9px; }
 .traffic { display: flex; gap: 4px; }
