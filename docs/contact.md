@@ -59,4 +59,5 @@ References: [Google App Passwords](https://support.google.com/mail/answer/185833
 - Lint, TypeScript, and the production build pass.
 - Chromium browser checks cover 1440, 768, and 390 px in light and dark themes; responsive widget sizing; keyboard order; expired verification; failed and successful submission; preserved input; repeated-submit prevention; direct and cross-page contact anchors; and reduced-motion navigation.
 - A blocked verification script can be retried without reloading or losing input.
-- Live Gmail delivery and the production Turnstile widget still require real credentials and hostname configuration. Native Safari has not been checked.
+- Live Gmail authentication passed, and Gmail accepted one SMTP integration email with response `250 2.0.0 OK`. Inbox placement was not inspected.
+- The live endpoint rejected an invalid Turnstile token with HTTP 403. The production widget remained in verification in the automated browser, so a successful live form submission still needs a manual browser check. Native Safari has not been checked.
