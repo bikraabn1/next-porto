@@ -1,54 +1,47 @@
-# Bikra Abna — Engineering Portfolio (2026 Edition)
+# Bikra Abna Portfolio
 
-Personal engineering portfolio of **Bikra Abna Filqiyast Dzaki**, Fullstack Developer Intern at **PT Tiga Serangkai Pustaka Mandiri**.
+Next.js 16 portfolio with React 19, TypeScript, and Tailwind CSS. The public app reads projects, experience, certifications, biography, capabilities, and feature settings from the separate CMS.
 
-Engineered on strict **Swiss Editorial Design Discipline**: pure contrast, asymmetric typographic hierarchy, and tactile scroll-driven narrative choreography. Zero AI-slop corporate bloat, zero scroll-hijacking.
+## Public pages
 
----
+- `/`: selected projects, responsive browser/phone previews, interactive billiards, About teaser, and career overview.
+- `/about`: biography, working approach, capabilities, CV, and the contact form.
+- `/projects`: CMS project archive.
+- `/experience`: career entries and certifications.
+- `/jackson-bot`: portfolio assistant, when enabled in CMS settings.
 
-## Architecture & Tech Stack
+The retired `/test` preview has no route. Automated checks remain in `tests/`.
 
-- **Framework:** [Next.js 16](https://nextjs.org/) (App Router, Turbopack)
-- **Library:** [React 19](https://react.dev/)
-- **Language:** [TypeScript](https://www.typescriptlang.org/) (Strict type-safety)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **Typography:** Uncut Sans (Display narrative) & Martian Mono (Technical telemetry)
-- **AI Integration:** Vercel AI SDK (`@ai-sdk/google`) — Jackson Bot terminal agent
-- **Motion & Storytelling:** Lightweight Native Web APIs (IntersectionObserver, hardware-accelerated 3D transforms, CSS ticker marquees, living liquid timeline track)
+## Design and branding
 
----
+The current UI uses Inter Tight, teal and coral, light/dark themes, a halftone theme transition, and an intro that moves the logo into the navbar. Project previews use real desktop and mobile captures where available.
 
-## Narrative & Motion Features
+The active icon assets live in `public/brand/`. Navbar, intro, assistant, and favicon metadata use the same approved teal mark. The page-transition wordmark uses the same coral dot as navigation.
 
-1. **Dossier Access Protocol (Opening Sequence):** Interactive perforated tear-off ticket reveal on fresh session visits.
-2. **Kinetic Horizontal Typography:** Hero identity shifts dynamically along the horizontal axis linked to native window scroll velocity.
-3. **Parallax Curtain Wipe Showcase:** Project mockups reveal through optical frame windows with subtle depth parallax.
-4. **Living Red Thread Timeline:** Career chronology spine fills dynamically with signal-red ink as users progress down the record.
-5. **Real-time Studio Telemetry:** Live Jakarta timekeeper (WIB) and running system broadcast tickers.
-6. **Jackson Bot Terminal:** AI-powered conversational interface delivering instant verification of credentials and project architecture.
+See [design.md](design.md) and [motion review](docs/motion-review.md) for behavior and verification details.
 
----
-
-## Getting Started
-
-Install dependencies:
+## Local setup
 
 ```bash
 npm install
-```
-
-Run development server:
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser.
+Open [localhost:3000](http://localhost:3000). Configure `CMS_URL` and `NEXT_PUBLIC_CMS_URL` for your CMS; both default to `http://localhost:5173`. Keep real credentials in an ignored environment file.
 
----
+[Contact setup](docs/contact.md) covers Gmail SMTP, Turnstile, and the environment variables listed in `.env.example`. Assistant requests use `GOOGLE_GENERATIVE_AI_API_KEY`.
 
-## Production Build
+## Checks and production build
+
+Use Node.js 22.18+ for the native TypeScript test commands.
 
 ```bash
+npm run lint
+npm run test:contact
+npm run test:motion
+npx tsc --noEmit --incremental false
 npm run build
+npm run start
 ```
+
+Contact tests mock SMTP and Turnstile and do not send email. Motion tests check the halftone mask at phone, tablet, desktop, and wide-screen sizes.
