@@ -1,0 +1,44 @@
+{
+  "bikras-web-portfolio": {
+    "desktop": "/image/projects/responsive/portfolio-24b21426cd-desktop.webp",
+    "mobile": "/image/projects/responsive/portfolio-deeac7b502-mobile.webp",
+    "fallbackImage": "/image/projects/porto-v2.png",
+    "screen": "website",
+    "capturedAt": "2026-12-10T15:50:13.604Z"
+  },
+  "sepasang": {
+    "desktop": "/image/projects/responsive/sepasang-572911301a-desktop.webp",
+    "mobile": "/image/projects/responsive/sepasang-e410007328-mobile.webp",
+    "fallbackImage": "",
+    "screen": "website",
+    "capturedAt": "2026-12-10T15:45:09.569Z"
+  },
+  "smk-tamtama-kroya": {
+    "desktop": "/image/projects/responsive/smk-tamtama-kroya-16027db704-desktop.webp",
+    "mobile": "/image/projects/responsive/smk-tamtama-kroya-0d544bef90-mobile.webp",
+    "fallbackImage": "",
+    "screen": "website",
+    "capturedAt": "2026-12-10T15:45:16.299Z"
+  },
+  "affiliator-perpuskita": {
+    "desktop": "/image/projects/responsive/affiliator-perpuskita-b2daa44857-desktop.webp",
+    "mobile": "/image/projects/responsive/affiliator-perpuskita-5d3232b5d4-mobile.webp",
+    "fallbackImage": "",
+    "screen": "website",
+    "capturedAt": "2026-12-10T15:45:22.090Z"
+  },
+  "kelola-perpuskita": {
+    "desktop": "/image/projects/responsive/kelola-perpuskita-ca179ff8da-desktop.webp",
+    "mobile": "/image/projects/responsive/kelola-perpuskita-a81e5a08eb-mobile.webp",
+    "fallbackImage": "",
+    "screen": "login",
+    "capturedAt": "2026-12-10T15:45:26.747Z"
+  },
+  "lpmukp": {
+    "desktop": "/image/projects/responsive/lpmukp-18941baa81-desktop.webp",
+    "mobile": "/image/projects/responsive/lpmukp-91268e8640-mobile.webp",
+    "fallbackImage": "/image/projects/lpmukp.png",
+    "screen": "website",
+    "capturedAt": "2026-12-10T15:51:24.542Z"
+  }
+}
