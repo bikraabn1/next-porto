@@ -91,3 +91,9 @@ The checkpoint records the earlier preview as well as the original homepage. Exi
 - Safari/phone image presentations and internal page transitions are checked in the browser.
 - Assistant rendering, streamed text, conversation persistence, and friendly errors are checked with mocked responses through a temporary UI harness. The harness is removed before the final build. No live model request is needed for these UI checks.
 - The actual Assistant route continues to return 404 while its CMS feature flag is disabled.
+
+## Dedicated About page and contact
+
+`/about` expands the homepage profile into biography, working approach, CMS capabilities, CV access, and a contact form. It shares the existing Inter Tight typography, teal/coral palette, rounded surfaces, navigation transitions, and both themes. The homepage retains its About and contact anchors and links to the full page.
+
+The form uses Gmail SMTP and server-verified Cloudflare Turnstile. Missing credentials leave the form disabled with direct email contact visible. Configuration and delivery semantics are documented in `docs/contact.md`.
