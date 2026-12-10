@@ -10,8 +10,11 @@ Each refreshed project uses independent desktop and mobile screenshots inside th
 | Affiliator PerpusKita | `https://affiliate.mtisdigital.my.id` | Landing page |
 | Kelola PerpusKita | `https://kelola.mtisdigital.my.id` | Public login page, as requested |
 | LPMUKP | `https://lpmukp.kkp.go.id/` | Landing page with promotion banner dismissed |
+| Lentera | `https://insight-pln.id/login` | Public login page, as requested |
 
 Capture viewports are 1440 × 1000 CSS pixels and 390 × 844 CSS pixels at device scale 2. Output dimensions are 2880 × 2000 and 780 × 1688 pixels. Screenshots use light mode, reduced motion, WebP quality 90, and no resizing. Filenames contain content hashes to invalidate browser and Next image caches. Raster images remain finite-resolution; enlarging beyond their native dimensions can soften them.
+
+Chromium rounds some mobile visual viewports by one physical pixel. Lentera's unmodified mobile capture is 780 × 1687 pixels; the capture check allows this one-pixel height difference.
 
 The client manifest contains asset paths and capture metadata, not staging URLs. Existing CMS public links stay unchanged. Sepasang, Affiliator, and Kelola receive screenshots without adding public visit links. No authentication or database writes are needed. Projects without a supplied URL keep their existing images.
 

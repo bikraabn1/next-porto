@@ -40,5 +40,12 @@
     "fallbackImage": "/image/projects/lpmukp.png",
     "screen": "website",
     "capturedAt": "2026-12-10T15:51:24.542Z"
+  },
+  "lentera-ai-agent-pln": {
+    "desktop": "/image/projects/responsive/lentera-8029419818-desktop.webp",
+    "mobile": "/image/projects/responsive/lentera-65147a2d92-mobile.webp",
+    "fallbackImage": "/image/projects/lentera.jpeg",
+    "screen": "login",
+    "capturedAt": "2026-12-10T16:17:36.266Z"
   }
 }

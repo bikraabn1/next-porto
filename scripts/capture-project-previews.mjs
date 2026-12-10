@@ -17,6 +17,7 @@ const targets = [
   { slug: 'affiliator-perpuskita', file: 'affiliator-perpuskita', url: 'https://affiliate.mtisdigital.my.id', fallbackImage: '', screen: 'website' },
   { slug: 'kelola-perpuskita', file: 'kelola-perpuskita', url: 'https://kelola.mtisdigital.my.id', fallbackImage: '', screen: 'login' },
   { slug: 'lpmukp', file: 'lpmukp', url: 'https://lpmukp.kkp.go.id/', fallbackImage: '/image/projects/lpmukp.png', screen: 'website' },
+  { slug: 'lentera-ai-agent-pln', file: 'lentera', url: 'https://insight-pln.id/login', fallbackImage: '/image/projects/lentera.jpeg', screen: 'login' },
 ]
 const selected = process.argv.slice(2)
 if (selected.some(slug => !targets.some(target => target.slug === slug))) throw new Error('Unknown project slug')
@@ -55,12 +56,13 @@ try {
         const webp = await sharp(raw).webp({ quality: 90, effort: 6 }).toBuffer()
         const metadata = await sharp(webp).metadata()
         assert.equal(metadata.width, device.width * 2, `${target.slug}: unexpected screenshot width`)
-        assert.equal(metadata.height, device.height * 2, `${target.slug}: unexpected screenshot height`)
+        // Chromium can round the mobile visual viewport by one physical pixel.
+        assert.ok(Math.abs(metadata.height - device.height * 2) <= 1, `${target.slug}: unexpected screenshot height`)
         const hash = createHash('sha256').update(webp).digest('hex').slice(0, 10)
         const filename = `${target.file}-${hash}-${device.name}.webp`
         await writeFile(path.join(output, filename), webp)
         images[device.name] = `/image/projects/responsive/${filename}`
-        console.log(`${target.slug} ${device.name}: ${device.width * 2}×${device.height * 2}, ${Math.round(webp.length / 1024)} KiB`)
+        console.log(`${target.slug} ${device.name}: ${metadata.width}×${metadata.height}, ${Math.round(webp.length / 1024)} KiB`)
       } finally { await context.close() }
     }
     manifest[target.slug] = { ...images, fallbackImage: target.fallbackImage, screen: target.screen, capturedAt: new Date().toISOString() }
