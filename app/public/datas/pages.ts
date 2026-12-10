@@ -11,6 +11,7 @@ export interface CapabilityGroup {
     title: string
     skills: SkillItem[]
 }
+export interface PortfolioSkills { hardSkills: string[]; softSkills: string[] }
 
 export interface HomePageSettings {
     headline?: string

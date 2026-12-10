@@ -51,7 +51,11 @@ html[data-theme-transition='halftone']::view-transition-new(root),
 .site-shell [id] { scroll-margin-top: 112px; }
 .skip-link { position: fixed; top: -100px; left: 24px; z-index: 1100; background: var(--coral); color: #002b2b; padding: 12px 20px; border-radius: 999px; }
 .skip-link:focus { top: 20px; }
-.site-page { max-width: 1440px; margin: auto; padding: 96px 64px 80px; min-height: 70svh; }
+:root { --site-content-width: 1472px; --site-gutter: 48px; }
+.site-page { width: 100%; max-width: calc(var(--site-content-width) + var(--site-gutter) * 2); margin: auto; padding: 96px var(--site-gutter) 80px; min-height: 70svh; }
+.resume-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; margin-top: 28px; }
+.resume-actions a { width: 100%; margin: 0; justify-content: space-between; }
+.resume-actions .resume-more { grid-column: 1 / -1; width: fit-content; }
 .page-heading { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: end; padding-bottom: 56px; border-bottom: 1px solid var(--line); margin-bottom: 48px; }
 .page-kicker { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
 .page-heading h1, .status-page h1 { font-size: clamp(52px, 7vw, 104px); line-height: 1.02; letter-spacing: -.045em; font-weight: 500; }
@@ -72,9 +76,10 @@ html[data-theme-transition='halftone']::view-transition-new(root),
 .status-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
 .loading-indicator { width: 40px; height: 40px; border: 2px solid var(--line); border-top-color: var(--ink); border-radius: 50%; animation: loading-spin 1s linear infinite; margin-bottom: 24px; }
 @keyframes loading-spin { to { transform: rotate(360deg); } }
-@media (max-width: 1024px) { .site-page { padding-inline: 40px; } .site-footer { padding-inline: 40px; } }
+@media (max-width: 1100px) { :root { --site-gutter: 32px; } }
 @media (max-width: 767px) {
-  .site-page { padding: 72px 24px 48px; }
+  :root { --site-gutter: 20px; }
+  .site-page { padding: 72px var(--site-gutter) 48px; }
   .page-heading { grid-template-columns: 1fr; gap: 24px; padding-bottom: 32px; margin-bottom: 32px; }
   .page-heading h1, .status-page h1 { font-size: clamp(46px, 12vw, 68px); }
   .page-heading > p { font-size: 16px; }

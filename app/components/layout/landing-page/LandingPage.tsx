@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent } from 'react'
 import type { ExperienceItem } from '@/app/public/datas/experiences'
-import type { CapabilityGroup, FeatureSettings, HomePageSettings } from '@/app/public/datas/pages'
+import type { CapabilityGroup, FeatureSettings, HomePageSettings, PortfolioSkills } from '@/app/public/datas/pages'
 import type { Project } from '@/app/types'
 import styles from '@/app/components/site/portfolio.module.css'
 import Billiards from '@/app/components/site/Billiards'
@@ -23,6 +23,7 @@ interface LandingPageProps {
   experiences: ExperienceItem[]
   pageSettings?: HomePageSettings
   capabilities?: CapabilityGroup[]
+  skills?: PortfolioSkills
   features?: FeatureSettings
 }
 
@@ -42,7 +43,7 @@ function ProjectLinks({ project }: { project: Project }) {
   </div>
 }
 
-export default function LandingPage({ initialProjects, experiences, pageSettings, capabilities: capabilityGroups, features }: LandingPageProps) {
+export default function LandingPage({ initialProjects, experiences, pageSettings, capabilities: capabilityGroups, features, skills }: LandingPageProps) {
   const pinned = initialProjects.filter(project => project.featured)
   const featured = (pinned.length ? pinned : initialProjects).slice(0, 2)
   const archive = initialProjects.filter(project => !featured.includes(project))
@@ -51,7 +52,7 @@ export default function LandingPage({ initialProjects, experiences, pageSettings
   const resumeUrl = !configuredResume || configuredResume === '/bikraabna.pdf'
     ? `${cmsUrl}/api/cv.pdf?download=1`
     : configuredResume.startsWith('/api/') ? `${cmsUrl}${configuredResume}` : configuredResume
-  const capabilities = capabilityGroups?.length
+  const capabilities = skills ? [{ title: 'Hard skills', items: skills.hardSkills }, { title: 'Soft skills', items: skills.softSkills }].filter(group => group.items.length) : capabilityGroups?.length
     ? capabilityGroups.map(group => ({ title: group.title.charAt(0) + group.title.slice(1).toLowerCase(), items: group.skills.map(skill => skill.name) }))
     : defaultCapabilities
   const customHeadline = pageSettings?.headline && !pageSettings.headline.startsWith('Fullstack Developer crafting high-grade') ? pageSettings.headline : null
@@ -178,8 +179,8 @@ export default function LandingPage({ initialProjects, experiences, pageSettings
 
     <section data-home-section="matrix" hidden={!sectionOrder.includes('matrix')} style={{ order: sectionOrder.indexOf('matrix') }} id="about" tabIndex={-1} className={styles.about} aria-labelledby="about-title">
       <div className={styles.aboutIntro} data-reveal><p className={styles.sectionLabel}>02 / Behind the work</p><h2 id="about-title">A developer.<br />A curious mind.<br /><span>Always building.</span></h2></div>
-      <div className={styles.aboutCopy} data-reveal><p>I like figuring out how things work. Then making them work a little better.</p><p>{pageSettings?.bio || "I’m Bikra Abna Filqiyast Dzaki. I work across frontend and backend development, with experience in real-time applications, AI feature integration, and automated testing."}</p><Link href="/about" className={styles.outlineButton}>More about me <Arrow diagonal /></Link><a href={resumeUrl} download="Bikra_Abna_CV_ID.pdf" className={styles.outlineButton} lang="id">Unduh CV · ID <span aria-hidden="true">↓</span></a><a href={`${cmsUrl}/api/cv.pdf?lang=en&download=1`} download="Bikra_Abna_CV_EN.pdf" className={styles.outlineButton}>Download CV · EN <span aria-hidden="true">↓</span></a></div>
-      <div id="capabilities" tabIndex={-1} className={styles.capabilities} aria-label="Capabilities">{capabilities.map((group, index) => <details key={group.title} className={styles.capability} open={index === 0} data-reveal style={{ '--delay': `${index * 70}ms` } as CSSProperties}><summary><span className={styles.capabilityNumber}>0{index + 1}</span><span>{group.title}</span><span className={styles.capabilityPlus} aria-hidden="true">+</span></summary><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></details>)}</div>
+      <div className={styles.aboutCopy} data-reveal><p>I like figuring out how things work. Then making them work a little better.</p><p>{pageSettings?.bio || "I’m Bikra Abna Filqiyast Dzaki. I work across frontend and backend development, with experience in real-time applications, AI feature integration, and automated testing."}</p><div className="resume-actions"><Link href="/about" className={`${styles.outlineButton} resume-more`}>More about me <Arrow diagonal /></Link><a href={resumeUrl} download="Bikra_Abna_CV_ID.pdf" className={styles.outlineButton} lang="id">Unduh CV · ID <span aria-hidden="true">↓</span></a><a href={`${cmsUrl}/api/cv.pdf?lang=en&download=1`} download="Bikra_Abna_CV_EN.pdf" className={styles.outlineButton}>Download CV · EN <span aria-hidden="true">↓</span></a></div></div>
+      {capabilities.length > 0 && <div id="capabilities" tabIndex={-1} className={styles.capabilities} data-skill-groups={skills ? true : undefined} aria-label="Capabilities">{capabilities.map((group, index) => <details key={group.title} className={styles.capability} open={index === 0} data-reveal style={{ '--delay': `${index * 70}ms` } as CSSProperties}><summary><span className={styles.capabilityNumber}>0{index + 1}</span><span>{group.title}</span><span className={styles.capabilityPlus} aria-hidden="true">+</span></summary><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></details>)}</div>}
     </section>
 
     <section data-home-section="timeline" hidden={!sectionOrder.includes('timeline')} style={{ order: sectionOrder.indexOf('timeline') }} id="career" tabIndex={-1} className={styles.career} aria-labelledby="career-title">
