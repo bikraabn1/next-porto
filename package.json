@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:contact": "node --experimental-strip-types --test tests/contact.test.mjs"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.76",
@@ -14,6 +15,7 @@
     "@vercel/speed-insights": "^2.0.0",
     "ai": "^7.0.107",
     "next": "16.1.4",
+    "nodemailer": "^10.6.6",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-icons": "^5.5.0",
@@ -23,6 +25,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
