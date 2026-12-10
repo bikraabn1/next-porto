@@ -1,22 +1,23 @@
-.overlay { display: none; position: fixed; inset: 0; z-index: 1300; background: #005453; color: #e6efef; overflow: hidden; touch-action: none; }
+.overlay { display: none; position: fixed; inset: 0; z-index: 1300; color: #e6efef; overflow: hidden; touch-action: none; }
 :global(html[data-porto-intro='pending']) .overlay,
 :global(html[data-porto-intro='exiting']) .overlay { display: grid; place-items: center; }
-.identity { display: flex; align-items: center; flex-direction: column; }
-.emblem { width: 100px; height: 100px; position: relative; display: grid; place-items: center; animation: emblem-in .65s cubic-bezier(.22,1,.36,1) both; }
-.emblem img { border: 1px solid #e6efef40; border-radius: 50%; }
-.orbit { position: absolute; inset: 0; border: 1px solid #e6efef26; border-radius: 50%; animation: orbit-turn 1.5s cubic-bezier(.22,1,.36,1) both; }
-.orbit::after { content: ''; position: absolute; top: 6px; left: 17px; width: 10px; height: 10px; border-radius: 50%; background: #f55d5d; }
-.name { margin-top: 24px; overflow: hidden; font-size: clamp(40px, 7vw, 72px); font-weight: 500; line-height: 1.12; letter-spacing: -.04em; }
-.name > span { display: block; animation: name-in .75s .1s cubic-bezier(.22,1,.36,1) both; }
+.backdrop { position: absolute; inset: 0; background: #005453; }
+.identity { position: relative; display: flex; align-items: center; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 24px; }
+.emblem { width: 88px; height: 88px; flex-shrink: 0; transform-origin: top left; }
+.emblem img { width: 100%; height: 100%; border: 1px solid #e6efef40; border-radius: 50%; animation: emblem-in .6s cubic-bezier(.22,1,.36,1) both; }
+.name { font-size: clamp(36px, 7vw, 88px); font-weight: 600; line-height: 1; letter-spacing: 0; color: #fff; transform-origin: top left; white-space: nowrap; }
+.name > span { display: block; animation: name-in .65s .1s cubic-bezier(.22,1,.36,1) both; }
 .dot { color: #f55d5d; }
-.identity p { margin-top: 16px; color: #c1d8d7; font-size: 14px; animation: emblem-in .6s .25s both; }
+.identity p { margin-top: 28px; color: #c1d8d7; font-size: 14px; animation: emblem-in .6s .2s both; }
 .skip { position: absolute; bottom: max(28px, env(safe-area-inset-bottom)); right: 32px; min-height: 44px; padding: 10px 16px; display: flex; gap: 24px; align-items: center; border: 1px solid #e6efef55; border-radius: 999px; cursor: pointer; font-size: 14px; transition: background .2s; }
 .skip:hover { background: #e6efef14; }
 .skip:focus-visible { outline: 3px solid #e6efef; outline-offset: 5px; }
-:global(html[data-porto-intro='exiting']) .overlay { animation: curtain-out .65s cubic-bezier(.76,0,.24,1) both; }
-@keyframes emblem-in { from { opacity: 0; transform: translateY(12px) scale(.92); } to { opacity: 1; transform: none; } }
-@keyframes name-in { from { transform: translateY(110%); } to { transform: none; } }
-@keyframes orbit-turn { from { transform: rotate(-120deg); } to { transform: rotate(60deg); } }
-@keyframes curtain-out { to { transform: translateY(-100%); } }
-@media (max-width: 640px) { .skip { right: 24px; bottom: max(24px, env(safe-area-inset-bottom)); } }
+:global(html[data-porto-intro='exiting']) .backdrop { animation: substrate-out .65s .25s ease both; }
+:global(html[data-porto-intro='exiting']) .identity p,
+:global(html[data-porto-intro='exiting']) .skip { animation: substrate-out .18s ease both; }
+@keyframes emblem-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes name-in { from { opacity: 0; filter: blur(6px); transform: translateX(-12px); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes substrate-out { to { opacity: 0; } }
+@media (max-width: 640px) { .brand { gap: 16px; } .emblem { width: 64px; height: 64px; } .skip { right: 24px; bottom: max(24px, env(safe-area-inset-bottom)); } }
 @media (prefers-reduced-motion: reduce) { .overlay { display: none !important; } }

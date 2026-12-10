@@ -1,8 +1,9 @@
 'use client'
 
-import { useState, useSyncExternalStore, type MouseEvent } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 import styles from './portfolio.module.css'
+import { createHalftoneMask } from './halftone-mask'
 
 let memoryTheme: string | null = null
 let themeTransitionRunning = false
@@ -32,7 +33,7 @@ export function usePreviewTheme() {
 export default function ThemeToggle({ theme }: { theme: string }) {
   const [switching, setSwitching] = useState(false)
 
-  async function toggle(event: MouseEvent<HTMLButtonElement>) {
+  async function toggle() {
     if (themeTransitionRunning) return
     const nextTheme = theme === 'dark' ? 'light' : 'dark'
     let applied = false
@@ -45,23 +46,30 @@ export default function ThemeToggle({ theme }: { theme: string }) {
     }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return }
 
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const x = bounds.left + bounds.width / 2
-    const y = bounds.top + bounds.height / 2
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
-    const clips = [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
     const root = document.documentElement
     themeTransitionRunning = true
     setSwitching(true)
-    root.dataset.themeTransition = 'radial'
     let veil: HTMLDivElement | undefined
     try {
+      // Both snapshots must use the same font metrics.
+      if (document.fonts.status === 'loading') {
+        let timer: ReturnType<typeof setTimeout> | undefined
+        await Promise.race([document.fonts.ready, new Promise(resolve => { timer = setTimeout(resolve, 300) })])
+        clearTimeout(timer)
+        if (document.fonts.status === 'loading') { apply(); return }
+      }
+      const mask = createHalftoneMask(innerWidth, innerHeight)
+      const positions = [mask.start, '0px 0px']
+      root.style.setProperty('--theme-ink-mask', mask.image)
+      root.style.setProperty('--theme-ink-size', mask.size)
+      root.style.setProperty('--theme-ink-start', mask.start)
+      root.dataset.themeTransition = 'halftone'
       if (document.startViewTransition) {
         const transition = document.startViewTransition(apply)
         try {
           await transition.ready
-          await root.animate({ clipPath: clips }, {
-            duration: 850, easing: 'cubic-bezier(.65, 0, .25, 1)',
+          await root.animate({ maskPosition: positions }, {
+            duration: 950, easing: 'cubic-bezier(.65, 0, .25, 1)', fill: 'forwards',
             pseudoElement: '::view-transition-new(root)',
           }).finished
         } finally {
@@ -72,17 +80,21 @@ export default function ThemeToggle({ theme }: { theme: string }) {
         veil = document.createElement('div')
         veil.className = 'theme-reveal-veil'
         veil.setAttribute('aria-hidden', 'true')
-        veil.style.background = nextTheme === 'dark' ? '#082e30' : '#e6efef'
+        const home = document.querySelector('.site-shell')?.getAttribute('data-home') === 'true'
+        veil.style.background = home ? nextTheme === 'dark' ? '#003e40' : '#005453' : nextTheme === 'dark' ? '#082e30' : '#f7fafa'
         document.body.appendChild(veil)
-        await veil.animate({ clipPath: clips }, { duration: 550, easing: 'cubic-bezier(.65, 0, .25, 1)', fill: 'forwards' }).finished
+        await veil.animate({ maskPosition: positions }, { duration: 750, easing: 'cubic-bezier(.65, 0, .25, 1)', fill: 'forwards' }).finished
         apply()
-        await veil.animate({ opacity: [1, 0] }, { duration: 250, fill: 'forwards' }).finished
+        await veil.animate({ opacity: [1, 0] }, { duration: 180, fill: 'forwards' }).finished
       }
     } catch {
       apply()
     } finally {
       veil?.remove()
       delete root.dataset.themeTransition
+      root.style.removeProperty('--theme-ink-mask')
+      root.style.removeProperty('--theme-ink-size')
+      root.style.removeProperty('--theme-ink-start')
       themeTransitionRunning = false
       setSwitching(false)
     }
