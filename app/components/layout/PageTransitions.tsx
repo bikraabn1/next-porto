@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent, ReactNode } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
-import styles from './PreviewPageTransitions.module.css'
+import styles from './PageTransitions.module.css'
 
-export default function PreviewPageTransitions({ children }: { children: ReactNode }) {
+export default function PageTransitions({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()
   const pending = useRef<string | null>(null)
@@ -42,5 +42,5 @@ export default function PreviewPageTransitions({ children }: { children: ReactNo
     }, 320)
   }
 
-  return <div className={styles.root} onClickCapture={navigate}>{children}<div className={`${styles.cover} ${covering ? styles.covering : ''}`} aria-hidden="true"><span>bikra abna.</span></div><span className={styles.status} role="status">{covering ? 'Opening page…' : ''}</span></div>
+  return <div className={styles.root} onClickCapture={navigate}>{children}<div className={`${styles.cover} ${covering ? styles.covering : ''}`} aria-hidden="true"><span>bikra abna<span className={styles.dot}>.</span></span></div><span className={styles.status} role="status">{covering ? 'Opening page…' : ''}</span></div>
 }

@@ -14,6 +14,8 @@ Additional checks passed for rapid clicks, cancellation of a running animation, 
 
 The revised handoff also releases cleanly on a viewport resize. A simulated font-loading stall exercises the bounded immediate-theme fallback, so the UI does not wait indefinitely or capture mismatched font metrics.
 
+Branding checks also pass: navbar, intro, and assistant reference `/brand/icon.png`; favicon metadata uses the new brand URLs; all three icon resources return HTTP 200. The page-transition dot computes to the same coral as the navbar dot. Desktop and phone navigation pass after renaming the shared transition component to `PageTransitions`. `/test`, `/tesr`, and `/test/chat` return HTTP 404.
+
 ## Delivery gate
 
 Each entry applies to the changed UI and its affected states.

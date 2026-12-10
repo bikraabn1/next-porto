@@ -28,7 +28,7 @@ Inter Tight is bundled locally in `public/fonts/InterTight`, with its OFL licens
 
 Cards and dialogs use approximately 24–26px radii. Image frames use smaller inner radii. Main controls have a pill radius and at least 44px touch targets. Borders use low-opacity colors derived from the current text palette.
 
-`SiteShell` owns the active theme and shared navigation. The theme follows the system preference until the visitor chooses one, then persists under `porto-theme`. The previous preview preference is read for compatibility. Native View Transitions provide a theme crossfade when available; CSS color transitions cover other browsers. Reduced motion disables decorative animation.
+`SiteShell` owns the active theme and shared navigation. The theme follows the system preference until the visitor chooses one, then persists under `porto-theme`. The previous preview preference is read for compatibility. Native View Transitions reveal the new theme with a halftone mask; a masked veil covers other browsers. Reduced motion disables decorative animation.
 
 ## Routes and content
 
@@ -46,13 +46,15 @@ The original seeded hero headline is replaced visually by the approved two-line 
 
 ## Motion and navigation
 
-The landing uses masked heading entrances, a scroll-linked project deck, sticky featured cards, and viewport reveals. Internal page navigation uses a brief teal cover transition. Same-page anchors scroll to their section, and mobile navigation supports Escape.
+The landing uses masked heading entrances, a scroll-linked project deck, sticky featured cards, and viewport reveals. `PageTransitions` handles internal navigation with a brief teal cover and a wordmark whose coral dot matches navigation. Same-page anchors scroll to their section, and mobile navigation supports Escape.
+
+The navbar, intro, assistant, and favicon metadata use the approved teal logo under `/brand/`. Explicit favicon, PNG, and Apple touch icon URLs replace the old color-named and file-based icon routes, avoiding stale cached URLs and competing metadata.
 
 Important content remains server-rendered. Reveals are enabled after hydration, and reduced-motion visitors receive static content. Dialogs use the native dialog element for focus trapping, Escape, and focus return.
 
 ## Nine-ball section
 
-The interaction follows the two main projects. It is a horizontal, open composition with no table, rails, pockets, or felt background. The cue sits on the left and the diamond rack on the right. All nine balls use the primary teal, with ball 1 at the left apex and ball 9 in the center.
+The interaction follows the two main projects. It is a horizontal, open composition with no table, rails, pockets, rack outline, or felt background. The cue sits on the left and the nine balls form a diamond on the right. The balls use primary teal with no visible numbers.
 
 Scroll brings the balls together. Once ready, visitors swipe the cue ball to the right, tap it, or use the Break button. A keyboard user can take the same shot with Enter. The balls scatter and reveal nine technology icons linking to their documentation. The cue ball and cue stick disappear after the break animation. Rack again restores the composition.
 

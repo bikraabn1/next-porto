@@ -25,7 +25,7 @@ export default function Chats() {
   }, [messages])
   const loading = status === 'streaming' || status === 'submitted'
   return <div className={styles.chat}>
-    <header className={styles.header}><Image src="/favicon-circle-red.png" alt="" width={36} height={36} /><div><h2>Jackson</h2><p>Ask about Bikra’s portfolio</p></div></header>
+    <header className={styles.header}><Image src="/brand/icon.png" alt="" width={36} height={36} /><div><h2>Jackson</h2><p>Ask about Bikra’s portfolio</p></div></header>
     {error && <p className={styles.error} role="alert">Unable to reach Jackson right now. Please try again.</p>}
     <Messages messages={messages} sendMessage={sendMessage} isLoading={loading} />
     <InputChat sendMessage={sendMessage} isLoading={loading} />

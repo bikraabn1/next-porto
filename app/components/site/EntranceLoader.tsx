@@ -89,7 +89,7 @@ export default function EntranceLoader() {
   }}>
     <div className={styles.backdrop} aria-hidden="true" />
     <div className={styles.identity} role="status" aria-label="Opening Bikra Abna’s portfolio">
-      <div className={styles.brand}><div className={styles.emblem} ref={emblem}><Image src="/favicon-circle-red.png" alt="" width={88} height={88} priority /></div>
+      <div className={styles.brand}><div className={styles.emblem} ref={emblem}><Image src="/brand/icon.png" alt="" width={88} height={88} priority /></div>
       <div className={styles.name} ref={name}><span>bikra abna<span className={styles.dot}>.</span></span></div></div>
       <p>Fullstack development</p>
     </div>

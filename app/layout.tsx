@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { interTight } from "./fonts";
 import "./globals.css";
 import SiteShell from "./components/site/SiteShell";
-import PreviewPageTransitions from "./components/layout/PreviewPageTransitions";
+import PageTransitions from "./components/layout/PageTransitions";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getFeatureSettings } from "./public/datas/pages";
 import EntranceLoader from "./components/site/EntranceLoader";
@@ -50,11 +50,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon-circle-red.png', type: 'image/png', sizes: '512x512' },
-      { url: '/icon.png', type: 'image/png', sizes: '512x512' },
+      { url: '/brand/icon.png', type: 'image/png', sizes: '512x512' },
+      { url: '/brand/favicon.ico', type: 'image/x-icon', sizes: '256x256' },
     ],
+    shortcut: '/brand/favicon.ico',
     apple: [
-      { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
+      { url: '/brand/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
   },
   openGraph: {
@@ -93,10 +94,10 @@ export default async function RootLayout({
       <body
         className={interTight.variable}
       >
-        <PreviewPageTransitions>
+        <PageTransitions>
           <EntranceLoader />
           <SiteShell features={features}>{children}</SiteShell>
-        </PreviewPageTransitions>
+        </PageTransitions>
         <SpeedInsights />
       </body>
     </html>

@@ -1,6 +1,7 @@
 .root { display: contents; }
 .cover { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #005453; color: #e6efef; transform: translateY(100%); visibility: hidden; pointer-events: none; transition: transform .3s cubic-bezier(.65,0,.35,1), visibility 0s .3s; }
 .cover span { font-family: var(--font-preview), sans-serif; font-size: clamp(32px, 5vw, 64px); font-weight: 500; }
+.dot { color: var(--coral); }
 .covering { transform: translateY(0); visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .status { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .cover { display: none; transition: none; } }
