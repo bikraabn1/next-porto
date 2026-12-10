@@ -5,6 +5,23 @@ import SiteShell from "./components/site/SiteShell";
 import PreviewPageTransitions from "./components/layout/PreviewPageTransitions";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getFeatureSettings } from "./public/datas/pages";
+import EntranceLoader from "./components/site/EntranceLoader";
+
+const entranceBootstrap = `
+(() => {
+  const root = document.documentElement;
+  try {
+    root.dataset.portoIntro = matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('porto-intro-seen') ? 'done' : 'pending';
+  } catch { root.dataset.portoIntro = 'done'; }
+  // Fail open if hydration never finishes.
+  setTimeout(() => {
+    if (root.dataset.portoIntro !== 'pending') return;
+    root.dataset.portoIntro = 'done';
+    const shell = document.querySelector('.site-shell');
+    if (shell) shell.inert = false;
+  }, 4000);
+})();
+`;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://bikraabna.tech'),
@@ -71,11 +88,13 @@ export default async function RootLayout({
   const features = await getFeatureSettings();
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: entranceBootstrap }} /></head>
       <body
         className={interTight.variable}
       >
         <PreviewPageTransitions>
+          <EntranceLoader />
           <SiteShell features={features}>{children}</SiteShell>
         </PreviewPageTransitions>
         <SpeedInsights />

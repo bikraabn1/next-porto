@@ -24,10 +24,19 @@
   --hover: #ffffff12; --header-background: #032e30f5; color-scheme: dark;
 }
 html { scroll-padding-top: 112px; }
+html[data-porto-intro='pending'], html[data-porto-intro='exiting'] { overflow: hidden; scrollbar-gutter: stable; }
+html[data-porto-intro='pending'] [data-home-section='hero'] h1 > span > span { animation-play-state: paused; }
 body { margin: 0; font-family: var(--font-preview, Arial), sans-serif; background: #005453; -webkit-font-smoothing: antialiased; }
 ::selection { background: #f55d5d; color: #002b2b; }
 .site-shell { min-height: 100svh; background: var(--surface); color: var(--ink); transition: background-color .4s, color .4s; line-height: 1.5; }
 .site-shell[data-home='true'] { background: var(--hero-background); }
+html[data-theme-transition='radial'] .site-shell,
+html[data-theme-transition='radial'] .site-shell * { transition: none !important; }
+html[data-theme-transition='radial']::view-transition-old(root),
+html[data-theme-transition='radial']::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-theme-transition='radial']::view-transition-old(root) { z-index: 1; }
+html[data-theme-transition='radial']::view-transition-new(root) { z-index: 2; }
+.theme-reveal-veil { position: fixed; inset: 0; z-index: 1200; pointer-events: auto; }
 .site-shell button, .site-shell summary { cursor: pointer; }
 :where(.site-shell) button:disabled { cursor: not-allowed; opacity: .55; }
 .site-shell :is(a, button, summary, input, textarea):focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }

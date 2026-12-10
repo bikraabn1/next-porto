@@ -97,3 +97,11 @@ The checkpoint records the earlier preview as well as the original homepage. Exi
 `/about` expands the homepage profile into biography, working approach, CMS capabilities, CV access, and a contact form. It shares the existing Inter Tight typography, teal/coral palette, rounded surfaces, navigation transitions, and both themes. The homepage retains its About and contact anchors and links to the full page.
 
 The form uses Gmail SMTP and server-verified Cloudflare Turnstile. Missing credentials leave the form disabled with direct email contact visible. Configuration and delivery semantics are documented in `docs/contact.md`.
+
+## Theme and entrance motion
+
+Theme changes reveal the new page through a circle expanding from the toggle for 850 ms. Browsers without View Transitions use a short circular veil and fade. Reduced motion switches immediately, and repeated clicks cannot start competing transitions.
+
+The first visit in a tab opens with the existing logo, a coral orbit, and the wordmark. A curtain lifts after fonts and initial loading settle, with a short minimum presentation and a bounded wait. The intro offers keyboard-accessible Skip and Escape, returns access to the page on completion, and is skipped for repeat visits, reduced motion, blocked storage, or disabled JavaScript. A four-second bootstrap watchdog prevents failed hydration from leaving the page covered. No percentage or simulated progress is shown.
+
+The circular reveal and orbit repeat the existing logo and billiards motif. Inter Tight, the teal/coral palette, and the current layout remain the visual direction. Motion review and validation are recorded in `docs/motion-review.md`.

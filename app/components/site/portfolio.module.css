@@ -289,6 +289,9 @@
 .brandIcon { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #ffffff40; }
 .themeToggle { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #ffffff40; border-radius: 50%; background: transparent; color: #fff; flex-shrink: 0; transition: background .2s, transform .35s; }
 .themeToggle:hover { background: #ffffff18; transform: rotate(12deg); }
+.themeToggle svg { transition: transform .65s cubic-bezier(.22, 1, .36, 1); }
+.themeToggle[data-switching='true'] { opacity: 1; cursor: wait; }
+.themeToggle[data-switching='true'] svg { transform: rotate(180deg); }
 .work, .about, .career, .featureCard, .featureMedia, .dialog, .frontCard { transition: background-color .4s, color .4s, border-color .4s; }
 .navigation .navContact { white-space: nowrap; }
 @media (max-width: 767px) {
