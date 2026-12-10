@@ -13,4 +13,7 @@
 .composition[data-mobile='false'] { aspect-ratio: auto; padding: 0; background: transparent; }
 .composition[data-mobile='false'] .desktop { width: 100%; position: relative; inset: auto; }
 .figure figcaption { color: var(--muted); margin-top: 12px; font-size: 11px; }
+.pending { aspect-ratio: 1.44; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; padding: clamp(24px, 4vw, 64px); background: var(--ice); }
+.pending p { font-size: 13px; color: var(--muted); }
+.pending strong { font-size: clamp(24px, 3vw, 42px); line-height: 1.15; font-weight: 500; letter-spacing: -.035em; overflow-wrap: anywhere; }
 @media (max-width: 767px) { .desktop { border-radius: 8px; } .phone { border-width: 3px; border-radius: 14px; } .safariBar { min-height: 20px; padding: 4px 6px; gap: 6px; font-size: 7px; } .traffic { gap: 3px; } .traffic i { width: 4px; height: 4px; } .toolbar { font-size: 12px; } .figure figcaption { font-size: 10px; } }

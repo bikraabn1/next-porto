@@ -14,7 +14,7 @@ export default function ResponsiveProjectPreview({ url, name, image, priority = 
     <div className={styles.composition} data-mobile={Boolean(slug)}>
       <div className={`${styles.device} ${styles.desktop}`}>
         <div className={styles.safariBar} aria-hidden="true"><span className={styles.traffic}><i /><i /><i /></span><span className={styles.address}>{host}</span><span className={styles.toolbar}>↥</span></div>
-        <Image src={slug ? `/image/projects/responsive/${slug}-desktop.webp` : image} alt={`${name}, desktop website preview`} width={1440} height={1000} priority={priority} sizes="(max-width: 767px) 85vw, 800px" />
+        {slug || image ? <Image src={slug ? `/image/projects/responsive/${slug}-desktop.webp` : image} alt={`${name}, desktop website preview`} width={1440} height={1000} priority={priority} sizes="(max-width: 767px) 85vw, 800px" /> : <div className={styles.pending}><p>Project preview pending</p><strong>{name}</strong><p>A screenshot will be added here.</p></div>}
       </div>
       {slug && <div className={`${styles.device} ${styles.phone}`}><span className={styles.speaker} aria-hidden="true" /><Image src={`/image/projects/responsive/${slug}-mobile.webp`} alt={`${name}, mobile layout captured at 390 pixels`} width={390} height={844} sizes="(max-width: 767px) 24vw, 200px" /></div>}
     </div>
