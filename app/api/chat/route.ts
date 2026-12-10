@@ -140,7 +140,12 @@ export const POST = async (req: Request) => {
             })
         })
     } catch (err: unknown) {
-        const message = err instanceof Error ? err.message : 'An unexpected error occurred.'
+        if (process.env.NODE_ENV === 'development') {
+            console.error('Chat API error:', err)
+        }
+        const message = process.env.NODE_ENV === 'development' && err instanceof Error
+            ? err.message
+            : 'An unexpected error occurred.'
         console.error("Jackson Bot API Error:", err)
         return new Response(
             JSON.stringify({ error: message }),
